@@ -1,0 +1,19 @@
+Stock photos used in the "How can we help?" and "What's the occasion?" sections.
+All from Unsplash, free to use commercially under the Unsplash License
+(https://unsplash.com/license). Credit is not required but is appreciated.
+
+How can we help?
+hire-group-trip-*.jpg       Emmanuel Orlale        https://unsplash.com/photos/4SwtPvj0Lu0
+partners-handshake-*.jpg    Cytonn Photography     https://unsplash.com/photos/vWchRczcQwM
+commuters-window-*.jpg      Ben Iwara              https://unsplash.com/photos/Gxd6WRLhOPQ
+careers-workshop-*.jpg      Desmond Charles Mushi  https://unsplash.com/photos/36sT8qsdm7U
+
+What's the occasion? (private hire)
+occasion-funeral-*.jpg      Annie Spratt           https://unsplash.com/photos/38yKQLL11d8
+occasion-church-*.jpg       Prince Kwembe          https://unsplash.com/photos/AdJeLvD3K4E
+occasion-school-*.jpg       Heather Suggitt        https://unsplash.com/photos/Jcg4Y4Zst0o
+occasion-sports-*.jpg       Lebogang Mathobela     https://unsplash.com/photos/LplBd7M7lUE
+occasion-corporate-*.jpg    Ninthgrid              https://unsplash.com/photos/SXqdHPpmWzQ
+occasion-family-*.jpg       Steward Masweneng      https://unsplash.com/photos/BC6s0iEa_CQ
+
+Replace with LCS's own photos (passengers, drivers, depot team, real trips) when available.

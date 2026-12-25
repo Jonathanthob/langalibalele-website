@@ -1,0 +1,8 @@
+# Source material from the client: kept locally, not part of the website
+# (raw phone photos; the site uses the processed copies in assets/img)
+20261106_*.jpg
+*.pdf
+
+# System files
+.DS_Store
+Thumbs.db
