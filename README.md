@@ -12,6 +12,10 @@ assets/img/           LCS photos and logo
 assets/img/stock/     Unsplash stock photos (credits in CREDITS.txt)
 ```
 
+## Live preview
+
+https://jonathanthob.github.io/langalibalele-website/ (GitHub Pages, updates on every push to `main`).
+
 ## Preview locally
 
 ```
@@ -26,6 +30,7 @@ When you change the CSS or JS, update the `?v=` tag on the two links in `index.h
 
 ## Before launch
 
+- Remove the `noindex` robots tag from `index.html`. It keeps the preview out of search results.
 - Confirm the phone number, email address and physical address with LCS.
 - Get the PUTCO logo file from LCS, with permission to use it.
 - Replace the stock photos with LCS's own photos when they're available.
