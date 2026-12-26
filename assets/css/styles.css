@@ -773,10 +773,8 @@ html.menu-open { overflow: hidden; }
 .path-card:hover .path-go .icon { transform: translateX(2px); }
 
 /* ---------- Private hire: open, Apple-style ----------
-   Headline, wide photo, occasion tiles. On wider screens the photo starts lined up
-   with the text and opens out to the frame as it scrolls in: main.js sets --hx (the
-   side inset) and --hp (0 to 1, progress). Without JS it rests opened out. */
-.hire { background: var(--ivory); overflow: hidden; overflow: clip; }
+   A big two-tone headline and intro, a hairline label row, then the occasion gallery. */
+.hire { background: var(--ivory); }
 .hire-title {
   font-family: var(--display); font-weight: 800; font-stretch: 108%;
   font-size: clamp(2.4rem, 1rem + 4.4vw, 5rem);
@@ -799,36 +797,13 @@ html.menu-open { overflow: hidden; }
 .hire-call-icon .icon { width: 18px; height: 18px; }
 .hire-call:hover .hire-call-icon { background: var(--navy); color: var(--gold); box-shadow: inset 0 0 0 1px var(--navy); }
 
-.hire-stage {
-  --hx: 16px; --hp: 1;
-  position: relative; margin: clamp(48px, 6vw, 80px) 0 0;
-  height: clamp(380px, min(44vw, 86vh), 720px);
-  overflow: hidden; background: var(--navy-900);
-  clip-path: inset(0 var(--hx) round 30px);
-}
-.hire-stage img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 42% 44%;
-  transform: scale(calc(1.14 - .14 * var(--hp))); transform-origin: 46% 60%;
-}
-.hire-stage::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, rgba(7, 15, 32, .5), rgba(7, 15, 32, 0) 42%);
-}
-.hire-badge {
-  position: absolute; z-index: 1; left: calc(var(--hx) + clamp(20px, 2.6vw, 36px)); bottom: clamp(20px, 2.6vw, 34px);
-  max-width: 300px; padding: 16px 20px; border-radius: 18px; color: var(--white);
-  background: rgba(12, 24, 48, .5); border: 1px solid rgba(255, 255, 255, .2);
-  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-}
-.hire-badge-kicker { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.hire-badge-text { display: block; font-family: var(--display); font-weight: 600; font-size: 1rem; line-height: 1.4; margin-top: 6px; }
-
 .occasions-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: 8px 24px; margin-top: clamp(56px, 7vw, 96px);
+  gap: 6px 24px; margin-top: clamp(48px, 6vw, 80px); padding-top: 22px;
+  border-top: 1px solid rgba(15, 27, 48, .12);
 }
-.occasions-title { font-family: var(--display); font-weight: 800; font-stretch: 106%; font-size: clamp(1.45rem, 1rem + 1.2vw, 2.1rem); letter-spacing: -.03em; line-height: 1.15; }
-.occasions-hint { color: var(--muted); }
+.occasions-title { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.015em; line-height: 1.3; }
+.occasions-hint { font-size: .95rem; color: var(--muted); }
 /* Occasion gallery. Wide screens: one row of photo panels; the open one (.is-open, moved by
    main.js to the panel under the pointer or focus) grows to show its photo, words and button,
    the closed ones show their name running up the side. Tablets and phones: a grid of photo cards. */
@@ -1275,14 +1250,8 @@ html.menu-open { overflow: hidden; }
   .field-grid { grid-template-columns: 1fr; }
   .form-actions .btn { flex-basis: 100%; }
   .btn-row .btn { flex: 1 1 100%; }
-  /* Hire: a plain rounded photo (the occasion gallery has its own rules) */
-  .hire-stage { height: auto; aspect-ratio: 1; margin-inline: var(--gutter); border-radius: var(--radius); clip-path: none; }
-  .hire-stage img { transform: none; object-position: 30% 50%; }
-  .hire-badge { left: 12px; bottom: 12px; max-width: 210px; padding: 10px 14px; border-radius: 14px; }
-  .hire-badge-kicker { font-size: .62rem; }
-  .hire-badge-text { font-size: .85rem; margin-top: 3px; }
   .hire-actions .btn { flex: 1 1 100%; }
-  .occasions-head { margin-top: 48px; }
+  .occasions-head { margin-top: 44px; padding-top: 18px; }
   .docs-card { padding: 22px; }
   .docs-card::before { display: none; }
   .docs-card-head > span:first-child { font-size: 1.25rem; }

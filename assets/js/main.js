@@ -198,37 +198,6 @@
     qqWrap.classList.add('is-live');
   }
 
-  /* ---------- Private hire: the photo opens out as it scrolls in ----------
-     It starts inset (lined up with the text, or 9% in on screens where the text runs wide)
-     and widens to 16px from the frame, zooming gently out as it goes. Wider screens only; reduced motion keeps it still. */
-  var hireStage = $('[data-hire-stage]'), hireHead = $('.hire-head');
-  if (hireStage && hireHead && !reduceMotion && window.matchMedia) {
-    var hireWide = window.matchMedia('(min-width: 761px)');
-    var HX_END = 16, hxStart = HX_END;
-    var measureHire = function () {
-      var pad = parseFloat(getComputedStyle(hireHead).paddingLeft) || 0;
-      var sr = hireStage.getBoundingClientRect();
-      hxStart = Math.max(HX_END, sr.width * .09, hireHead.getBoundingClientRect().left + pad - sr.left);
-    };
-    var openHire = function () {
-      if (!hireWide.matches) {
-        hireStage.style.removeProperty('--hx');
-        hireStage.style.removeProperty('--hp');
-        return;
-      }
-      var r = hireStage.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < -120 || r.top > vh + 120) return;
-      var p = Math.min(1, Math.max(0, (vh * .95 - r.top) / (vh * .75)));
-      var e = p * p * (3 - 2 * p);   // eases in and out, so it starts and settles softly
-      hireStage.style.setProperty('--hx', (hxStart + (HX_END - hxStart) * e).toFixed(1) + 'px');
-      hireStage.style.setProperty('--hp', e.toFixed(3));
-    };
-    measureHire();
-    openHire();
-    window.addEventListener('scroll', openHire, { passive: true });
-    window.addEventListener('resize', function () { measureHire(); openHire(); });
-  }
-
   /* ---------- Occasion gallery: the panel under the pointer or focus opens ----------
      A short pause stops panels flicking open as the pointer sweeps across them.
      Touch skips this: a tap goes straight to the quote with the occasion picked. */
