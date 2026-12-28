@@ -700,14 +700,122 @@
   });
 
   /* ---------- Careers: mailto with a short template ---------- */
-  $$('[data-apply]').forEach(function (a) {
-    var role = a.getAttribute('data-apply');
-    a.href = mailUrl('Job application: ' + role,
+  function applyUrl(role) {
+    return mailUrl('Job application: ' + role,
       'Position: ' + role + '\nFull name:\nMobile number:\nArea where I live:\n\n' +
       'Please attach: a copy of your ID, your CV with two references' +
       (/driver/i.test(role) ? ', your driver\'s licence and PrDP' : '') +
       (/mechanic/i.test(role) ? ', your trade certificates' : '') + '.');
-  });
+  }
+  $$('[data-apply]').forEach(function (a) { a.href = applyUrl(a.getAttribute('data-apply')); });
+
+  /* ---------- Join LCS: a route of roles and an application pass ----------
+     Picking a stop moves the emblem along the route and prints a new pass: the old one slides
+     back into its slot and comes out with the new role. Documents ticked are remembered
+     across roles (an ID counts for every role); each one punches a hole in the stub. */
+  var jobsSec = $('[data-jobs]');
+  if (jobsSec) (function () {
+    var DOCS = { driver: ['id', 'licence', 'cv'], conductor: ['id', 'licence', 'cv'], mechanic: ['id', 'trade', 'cv'], cleaner: ['id', 'cv'] };
+    var route = $('[data-jobs-route]', jobsSec), btns = $$('.stop-btn', jobsSec);
+    var line = $('.route-line', jobsSec), done = $('.route-done', jobsSec), puck = $('.route-puck', jobsSec);
+    var wrap = $('[data-pass-wrap]', jobsSec), pass = $('.pass', jobsSec), apply = $('[data-pass-apply]', jobsSec);
+    var holes = $$('[data-pass-holes] i', jobsSec), labels = $$('[data-doc]', jobsSec);
+    var have = {}, current = 'driver', punched = 0, printTimer;
+    jobsSec.classList.add('is-live');
+
+    function active() { return btns.filter(function (b) { return b.getAttribute('data-job') === current; })[0]; }
+    function centre(el) {
+      var r = el.getBoundingClientRect(), b = route.getBoundingClientRect();
+      return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
+    }
+    function place() {   // the route can run down or across; it follows the stops
+      var dots = btns.map(function (b) { return centre($('.stop-dot', b)); });
+      var a = dots[0], z = dots[dots.length - 1], p = dots[btns.indexOf(active())];
+      var down = Math.abs(z.y - a.y) > Math.abs(z.x - a.x);
+      line.style.cssText = down ? 'left:' + (a.x - 1) + 'px;top:' + a.y + 'px;width:2px;height:' + (z.y - a.y) + 'px'
+                                : 'top:' + (a.y - 1) + 'px;left:' + a.x + 'px;height:2px;width:' + (z.x - a.x) + 'px';
+      done.style.cssText = down ? 'left:' + (a.x - 1) + 'px;top:' + a.y + 'px;width:2px;height:' + (p.y - a.y) + 'px'
+                                : 'top:' + (a.y - 1) + 'px;left:' + a.x + 'px;height:2px;width:' + (p.x - a.x) + 'px';
+      puck.style.transform = 'translate(' + (p.x - puck.offsetWidth / 2) + 'px,' + (p.y - puck.offsetHeight / 2) + 'px)';
+    }
+    function count() {
+      var list = DOCS[current], n = list.filter(function (d) { return have[d]; }).length;
+      $('[data-pass-count]', pass).textContent = n + ' of ' + list.length + ' ready';
+      holes.forEach(function (h, i) {
+        h.hidden = i >= list.length;
+        var on = i < n;
+        h.classList.toggle('is-new', on && i >= punched);
+        h.classList.toggle('is-punched', on);
+      });
+      punched = n;
+      pass.classList.toggle('is-ready', n === list.length);
+    }
+    function render() {
+      var b = active();
+      $('[data-pass-role]', pass).textContent = b.getAttribute('data-title');
+      $('[data-pass-desc]', pass).textContent = b.getAttribute('data-desc');
+      $('[data-pass-team]', pass).textContent = b.getAttribute('data-team');
+      $('[data-pass-no]', pass).textContent = b.getAttribute('data-no');
+      apply.href = applyUrl(b.getAttribute('data-role'));
+      labels.forEach(function (l) {
+        var d = l.getAttribute('data-doc');
+        l.hidden = DOCS[current].indexOf(d) < 0;
+        $('input', l).checked = !!have[d];
+      });
+      punched = 0;   // a fresh pass: its holes punch in again
+      count();
+    }
+    function select(key) {
+      if (key === current) return;
+      current = key;
+      btns.forEach(function (b) {
+        var on = b.getAttribute('data-job') === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      place();
+      clearTimeout(printTimer);
+      if (reduceMotion) return render();
+      wrap.classList.add('is-retract');
+      printTimer = setTimeout(function () { render(); void pass.offsetWidth; wrap.classList.remove('is-retract'); }, 340);
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { select(b.getAttribute('data-job')); });
+      b.addEventListener('keydown', function (e) {   // arrows move along the route
+        var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        var next = btns[(i + step + btns.length) % btns.length];
+        next.focus();
+        select(next.getAttribute('data-job'));
+      });
+    });
+    pass.addEventListener('change', function (e) {
+      var l = e.target.closest('[data-doc]');
+      if (!l) return;
+      have[l.getAttribute('data-doc')] = e.target.checked;
+      count();
+    });
+    render();
+    place();
+    window.addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+    // The first pass prints as the section comes into view
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      pass.style.transition = 'none';
+      wrap.classList.add('is-retract');
+      void pass.offsetWidth;
+      pass.style.transition = '';
+      var printIO = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        printIO.disconnect();
+        setTimeout(function () { wrap.classList.remove('is-retract'); }, 350);
+      }, { threshold: .35 });
+      printIO.observe(wrap);
+    }
+    window.lcsJobs = { select: select, place: place };   // for checking in the console
+  })();
 
   /* ---------- Status helper ---------- */
   function setStatus(form, msg, type) {
