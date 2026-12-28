@@ -198,6 +198,12 @@
     qqWrap.classList.add('is-live');
   }
 
+  /* ---------- Private hire: the words band and emblem move only while the section is on screen ---------- */
+  var hireSec = $('.hire');
+  if (hireSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { hireSec.classList.toggle('is-live', entries[0].isIntersecting); }).observe(hireSec);
+  } else if (hireSec) { hireSec.classList.add('is-live'); }
+
   /* ---------- Occasion gallery: the panel under the pointer or focus opens ----------
      A short pause stops panels flicking open as the pointer sweeps across them.
      Touch skips this: a tap goes straight to the quote with the occasion picked. */
@@ -217,6 +223,214 @@
       li.addEventListener('focusin', function () { clearTimeout(occTimer); openOcc(li); });
     });
   }
+
+  /* ---------- How it works: the explainer film ----------
+     A 21-second loop drawn in HTML and SVG. The timeline below writes a few CSS custom
+     properties on single elements (--a in, --z out, --x travel, --p press, --c change) and
+     the stylesheet turns them into movement. It plays only while the film is on screen,
+     waits for a press with reduced motion, and the chapter list jumps to each step. */
+  var film = $('[data-film]');
+  if (film) (function () {
+    var stage = $('.film-stage', film);
+    var toggle = $('[data-film-toggle]', film);
+    var chapters = $$('.film-chapters .chapter');
+    var LOOP = 21;
+    var CHAPTERS = [[0, 6.8, 5.25], [6.8, 13.6, 13.05], [13.6, LOOP, 18.1]];   // start, end, still frame
+    var ease = {
+      lin: function (p) { return p; },
+      settle: function (p) { return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); },
+      out: function (p) { return 1 - Math.pow(1 - p, 3); },
+      glide: function (p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; },
+      exit: function (p) { return p * p * p; },
+      // four settled steps: the calendar checks one day at a time
+      step4: function (p) { var s = p * 4, i = Math.min(Math.floor(s), 3); return (i + ease.settle(Math.min((s - i) * 1.25, 1))) / 4; },
+      // out and back with a small rebound: a body settling on its springs (ends at 0)
+      bump: function (p) { return Math.sin(p * Math.PI * 2) * Math.exp(-3.2 * p) / .53; }
+    };
+
+    var tracks = [], texts = [], flags = [];
+    function trackFor(el, prop) {
+      for (var i = 0; i < tracks.length; i++) if (tracks[i].el === el && tracks[i].prop === prop) return tracks[i];
+      var tr = { el: el, prop: prop, segs: [], last: null };
+      tracks.push(tr);
+      return tr;
+    }
+    // c(selector, property, start, duration, options): move a property from 0 to 1 (or o.from to o.to)
+    function c(sel, prop, t0, dur, o) {
+      o = o || {};
+      $$(sel, stage).forEach(function (el, i) {
+        var s = t0 + i * (o.st || 0);
+        trackFor(el, prop).segs.push({ t0: s, t1: s + dur, e: ease[o.e || 'settle'], from: o.from == null ? 0 : o.from, to: o.to == null ? 1 : o.to });
+      });
+    }
+    function text(sel, fn) { $$(sel, stage).forEach(function (el) { texts.push({ el: el, fn: fn, full: el.textContent, last: null }); }); }
+    function type(sel, t0, dur) {
+      text(sel, function (t, full) { return t < t0 ? '' : full.slice(0, Math.round(Math.min((t - t0) / dur, 1) * full.length)); });
+    }
+    function count(sel, t0, dur, n, suffix) {
+      text(sel, function (t) { return t < t0 ? '' : Math.max(1, Math.round(ease.out(Math.min((t - t0) / dur, 1)) * n)) + suffix; });
+    }
+    function steps(sel, list) {
+      text(sel, function (t) { var v = list[0][1]; list.forEach(function (s) { if (t >= s[0]) v = s[1]; }); return v; });
+    }
+    function flag(sel, cls, t0, t1) { $$(sel, stage).forEach(function (el) { flags.push({ el: el, cls: cls, t0: t0, t1: t1, last: null }); }); }
+    function titleIn(sel, t0) {
+      c(sel + ' .fs-num', '--a', t0, .55);
+      c(sel + ' .mr > span', '--a', t0 + .05, .8, { st: .09 });
+      c(sel + ' .fs-sub', '--a', t0 + .4, .7);
+    }
+    function titleOut(sel, t0) {
+      c(sel + ' .fs-num', '--z', t0, .3, { e: 'exit' });
+      c(sel + ' .mr > span', '--z', t0, .32, { e: 'exit', st: .04 });
+      c(sel + ' .fs-sub', '--z', t0, .28, { e: 'exit' });
+    }
+    function field(sel, t0, dur) {
+      flag(sel, 'is-typing', t0, t0 + dur + .15);
+      c(sel + ' .fs-rule', '--a', t0, dur + .1, { e: 'glide' });       // gold underline draws as it fills
+      c(sel + ' .fs-rule', '--z', t0 + dur + .25, .4, { e: 'lin' });   // then settles to navy
+    }
+
+    // The loop opens from, and closes to, the plain ground
+    c('.fs-world', '--a', 0, .45, { e: 'lin' });
+    c('.fs-world', '--z', 20.55, .45, { e: 'lin' });
+    steps('.fs-step', [[0, '01'], [6.8, '02'], [13.6, '03']]);
+
+    // 01 Share your trip: the request fills in, field by field, and is sent
+    titleIn('.fs-t1', .15);
+    c('.fs-trip', '--a', .35, .9);
+    field('.fs-f1', 1.1, .7);   type('.fs-f1 .fs-typed', 1.15, .62);
+    field('.fs-f2', 1.95, .75); type('.fs-f2 .fs-typed', 2.0, .66);
+    field('.fs-f3', 2.85, .9);  type('.fs-f3 .fs-typed', 2.9, .82);
+    field('.fs-f4', 3.95, .55); count('.fs-f4 .fs-count', 4.0, .5, 60, ' people');
+    c('.fs-pick', '--a', 4.7, .35, { e: 'out' });
+    c('.fs-send', '--p', 5.35, .12, { e: 'out' });
+    c('.fs-send', '--p', 5.47, .3, { from: 1, to: 0 });
+    c('.fs-send', '--c', 5.38, .3, { e: 'out' });
+    c('.fs-send .icon', '--x', 5.35, .5);
+    c('.fs-trip', '--z', 5.95, .45, { e: 'glide' });
+    titleOut('.fs-t1', 6.45);
+
+    // 02 Get your quote: the request reaches LCS, the date is checked, the quote goes out
+    c('.fs-ticket', '--a', 6.1, .4);
+    c('.fs-hub', '--a', 6.4, .6);
+    c('.fs-route-line', '--a', 6.5, .6, { e: 'glide' });
+    titleIn('.fs-t2', 6.85);
+    c('.fs-ticket', '--x', 6.95, .8, { e: 'glide' });
+    c('.fs-ticket', '--z', 7.55, .22, { e: 'exit' });
+    c('.fs-hub-ring circle', '--a', 7.65, .6, { e: 'glide' });
+    c('.fs-hub-label', '--a', 7.85, .45);
+    c('.fs-route-line', '--z', 8.7, .3, { e: 'exit' });
+    c('.fs-hub', '--z', 8.7, .3, { e: 'exit' });
+    c('.fs-cal', '--a', 8.9, .6);
+    c('.fs-days > span', '--a', 9.0, .45, { st: .04 });
+    c('.fs-cal-pick', '--a', 9.4, .2, { e: 'lin' });
+    c('.fs-cal-pick', '--x', 9.45, .85, { e: 'step4' });
+    c('.fs-day-pick b', '--c', 10.25, .25, { e: 'out' });
+    c('.fs-avail', '--a', 9.3, .5);
+    c('.fs-avail', '--c', 10.35, .35, { e: 'out' });
+    c('.fs-cal', '--z', 11.45, .3, { e: 'exit' });
+    c('.fs-quote', '--a', 11.6, .65);
+    c('.fs-quote-rows > div', '--a', 11.8, .45, { st: .08 });
+    c('.fs-chan-phone', '--a', 12.45, .3, { e: 'out' });
+    c('.fs-chan-mail', '--a', 12.7, .3, { e: 'out' });
+    titleOut('.fs-t2', 13.25);
+
+    // 03 Confirm and travel: the quote is accepted, the gold line becomes the road, the bus arrives
+    titleIn('.fs-t3', 13.65);
+    c('.fs-sent', '--z', 13.7, .25, { e: 'exit' });
+    c('.fs-accept', '--a', 13.85, .4);
+    c('.fs-tap', '--a', 14.55, .55, { e: 'out' });
+    c('.fs-accept', '--p', 14.55, .12, { e: 'out' });
+    c('.fs-accept', '--p', 14.67, .3, { from: 1, to: 0 });
+    c('.fs-accept', '--c', 14.65, .35, { e: 'out' });
+    c('.fs-quote', '--z', 15.45, .3, { e: 'exit' });
+    c('.fs-road', '--on', 15.55, .25, { e: 'lin' });
+    c('.fs-t3', '--x', 15.4, .9, { e: 'glide' });
+    c('.fs-yellow', '--a', 15.6, .9, { e: 'glide' });                // the gold line becomes the road's yellow line
+    c('.fs-sun', '--a', 15.7, 2.4, { e: 'glide' });
+    // tracking shot: the coach and the scenery decelerate together, so the camera seems to follow it in
+    c('.fs-bus, .fs-bus-body, .fs-wheel, .fs-pan', '--a', 15.85, 1.6, { e: 'out' });
+    c('.fs-bus-body', '--k', 16.95, 1.1, { e: 'bump' });              // the nose dips as it brakes
+    c('.fs-bus-sheen', '--x', 17.2, 1.4, { e: 'glide' });             // one slow reflection across the coach
+    c('.fs-tag-bus', '--a', 17.15, .45);
+    c('.fs-tag-driver', '--a', 17.4, .45);
+    c('.fs-tag', '--z', 18.4, .25, { e: 'exit' });
+    titleOut('.fs-t3', 18.4);
+    c('.fs-bus-body', '--k', 18.5, .9, { e: 'bump', to: -.6 });       // and lifts as it pulls away
+    c('.fs-bus, .fs-wheel', '--z', 18.55, 1.05, { e: 'exit' });
+    titleIn('.fs-tend', 18.85);
+
+    tracks.forEach(function (tr) { tr.segs.sort(function (a, b) { return a.t0 - b.t0; }); });
+    function valueAt(segs, t) {
+      var v = segs[0].from;
+      for (var i = 0; i < segs.length && t >= segs[i].t0; i++) {
+        var s = segs[i];
+        v = s.from + (s.to - s.from) * s.e(t >= s.t1 ? 1 : (t - s.t0) / (s.t1 - s.t0));
+      }
+      return v;
+    }
+    var bars = chapters.map(function (li) { return { li: li, bar: $('.chapter-bar i', li), btn: $('.chapter-btn', li), prog: null, on: null }; });
+    function render(t) {
+      tracks.forEach(function (tr) {
+        var v = Math.round(valueAt(tr.segs, t) * 10000) / 10000;
+        if (v !== tr.last) { tr.el.style.setProperty(tr.prop, v); tr.last = v; }
+      });
+      texts.forEach(function (tx) { var s = tx.fn(t, tx.full); if (s !== tx.last) { tx.el.textContent = s; tx.last = s; } });
+      flags.forEach(function (f) { var on = t >= f.t0 && t < f.t1; if (on !== f.last) { f.el.classList.toggle(f.cls, on); f.last = on; } });
+      bars.forEach(function (b, i) {
+        var ch = CHAPTERS[i], p = Math.round(Math.max(0, Math.min(1, (t - ch[0]) / (ch[1] - ch[0]))) * 1000) / 1000;
+        var on = t >= ch[0] && t < ch[1];
+        if (p !== b.prog) { b.bar.style.setProperty('--prog', p); b.prog = p; }
+        if (on !== b.on) { b.li.classList.toggle('is-active', on); on ? b.btn.setAttribute('aria-current', 'step') : b.btn.removeAttribute('aria-current'); b.on = on; }
+      });
+    }
+
+    // Player: runs while wanted (not paused), on screen and the tab is visible
+    var t = reduceMotion ? CHAPTERS[0][2] : 0, wanted = !reduceMotion, onScreen = false, loop = 0;
+    function sync() {
+      var go = wanted && onScreen && !document.hidden;
+      if (go && !loop) {
+        var id = loop = requestAnimationFrame(function tick(now) {
+          if (loop !== id) return;
+          if (tick.last) t = (t + Math.min(now - tick.last, 100) / 1000) % LOOP;
+          tick.last = now;
+          render(t);
+          id = loop = requestAnimationFrame(tick);
+        });
+      } else if (!go && loop) {
+        cancelAnimationFrame(loop);
+        loop = 0;
+      }
+      film.classList.toggle('is-paused', !wanted);
+      toggle.setAttribute('aria-label', wanted ? 'Pause the animation' : 'Play the animation');
+    }
+    toggle.addEventListener('click', function () { wanted = !wanted; sync(); });
+    bars.forEach(function (b, i) {
+      b.btn.addEventListener('click', function () {
+        if (loop) { cancelAnimationFrame(loop); loop = 0; }
+        t = wanted ? CHAPTERS[i][0] : CHAPTERS[i][2];
+        render(t);
+        sync();
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].intersectionRatio >= .35;
+        sync();
+      }, { threshold: [0, .35] }).observe(film);
+    } else {
+      onScreen = true;
+    }
+    document.addEventListener('visibilitychange', sync);
+    render(t);
+    sync();
+    // For checking frames by hand (and in tests): lcsFilm.seek(12) pauses on that second
+    window.lcsFilm = {
+      seek: function (s) { wanted = false; sync(); t = s % LOOP; render(t); },
+      play: function () { wanted = true; sync(); },
+      time: function () { return t; }
+    };
+  })();
 
   /* ---------- Site menu ---------- */
   var menu = $('#site-menu');

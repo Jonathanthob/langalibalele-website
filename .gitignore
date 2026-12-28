@@ -3,6 +3,9 @@
 20261106_*.jpg
 *.pdf
 
+# Design references (not part of the site)
+Screenshot_*
+
 # System files
 .DS_Store
 Thumbs.db

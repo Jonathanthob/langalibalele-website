@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="assets/img/hero-depot-wide.jpg" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/img/hero-depot-tall.jpg" media="(max-width: 760px)">
   <!-- Change ?v= whenever styles.css or main.js changes, so browsers fetch the new file -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-26a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-28b">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
@@ -119,6 +119,7 @@
     <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -417,140 +418,234 @@
   </section>
 
   <!-- ============ Private hire ============
-       Open, Apple-style and simple: a big two-tone headline and intro, a hairline label row,
-       then the occasion gallery: six photo panels, the one under the pointer opens out.
-       A panel glides to the quote form with its occasion picked. Photos: assets/img/stock/CREDITS.txt -->
+       A badge with the LCS emblem, a centred headline with photo faces and a gold full stop,
+       short facts beside the quote pill, then the occasion gallery: photo cards
+       numbered above. The open card (main.js moves .is-open to the card under the pointer
+       or focus) widens and shows a white caption with its quote link. A card glides to the
+       quote form with its occasion picked. A band of trip types closes the section.
+       Photos: assets/img/stock/CREDITS.txt -->
   <section class="section hire" id="hire" aria-labelledby="hire-title">
-    <div class="container hire-head">
-      <p class="eyebrow reveal">Private bus hire</p>
-      <h2 id="hire-title" class="hire-title reveal">Group travel, <span>handled with care.</span></h2>
-      <div class="hire-intro reveal">
-        <p class="hire-lede">From a family farewell to a choir on tour, your group travels together on a full-size bus with a professional driver. Tell us the date, the route and how many people are travelling, and we will match the right bus to the trip.</p>
-        <div class="hire-actions">
-          <a class="btn btn-navy btn-lg" href="#quote">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="hire-call" href="tel:+27634950211"><span class="hire-call-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>063 495 0211</a>
+    <svg class="hire-emblem" aria-hidden="true"><use href="#emblem"/></svg>
+    <div class="container">
+      <div class="hire-head">
+        <p class="hire-badge reveal"><span class="hire-badge-mark"><svg aria-hidden="true"><use href="#emblem"/></svg></span>Private bus hire</p>
+        <h2 id="hire-title" class="hire-title reveal">Group travel, <span class="hire-faces" aria-hidden="true"><span class="hire-face" style="--fp:47% 30%;--fz:2.0"><img src="assets/img/stock/occasion-church-640.jpg" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:47% 34%;--fz:1.7"><img src="assets/img/stock/occasion-school-640.jpg" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:44% 40%;--fz:2.0"><img src="assets/img/stock/occasion-sports-640.jpg" width="640" height="364" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:58% 46%;--fz:2.3"><img src="assets/img/stock/occasion-family-640.jpg" width="640" height="424" alt="" loading="lazy" decoding="async"></span></span> <span class="hire-line">handled with care<span class="hire-dot">.</span></span></h2>
+        <p class="hire-lede reveal">From a family farewell to a choir on tour, your group travels together on a full-size bus with a professional driver. Pick your occasion below to start your quote.</p>
+      </div>
+
+      <div class="hire-bar reveal">
+        <ul class="hire-facts" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Full-size buses</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>PrDP-licensed drivers</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We reply by phone or email</li>
+        </ul>
+        <div class="hire-cta">
+          <a class="hire-call" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>063 495 0211</a>
+          <a class="hire-pill" href="#quote">Get a quote <span class="hire-pill-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
         </div>
       </div>
-    </div>
 
-    <div class="container">
-      <div class="occasions-head reveal">
-        <h3 class="occasions-title">What&rsquo;s the occasion?</h3>
-        <p class="occasions-hint">Pick one and we&rsquo;ll fill it in on your quote.</p>
-      </div>
       <ul class="occasions" role="list">
         <li class="occ reveal" style="--pos:50% 92%">
+          <span class="occ-num" aria-hidden="true">01</span>
           <a class="occasion" href="#quote" data-occasion="Funeral" aria-labelledby="occ-funeral-name occ-funeral-go" aria-describedby="occ-funeral-text">
             <img class="occ-media" src="assets/img/stock/occasion-funeral-640.jpg"
                  srcset="assets/img/stock/occasion-funeral-640.jpg 640w, assets/img/stock/occasion-funeral-1100.jpg 1100w"
-                 sizes="(max-width: 760px) 50vw, (max-width: 1080px) 34vw, 560px" width="1100" height="1467" loading="lazy" decoding="async" alt="">
-            <span class="occ-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
-            <span class="occ-tab" aria-hidden="true">Funerals</span>
-            <span class="occ-body">
-              <span class="occ-index" aria-hidden="true">01</span>
-              <strong class="occ-name" id="occ-funeral-name">Funerals</strong>
+                 sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="1467" loading="lazy" decoding="async" alt="">
+            <strong class="occ-name" id="occ-funeral-name">Funerals</strong>
+            <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+            <span class="occ-cap">
               <span class="occ-text" id="occ-funeral-text">Dignified, punctual transport for families and mourners.</span>
-              <span class="occ-cta" id="occ-funeral-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="occ-link" id="occ-funeral-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
             </span>
           </a>
         </li>
-        <li class="occ reveal is-open" style="--pos:47% 30%;--d:0.06s">
+        <li class="occ reveal" style="--pos:47% 30%;--d:0.06s">
+          <span class="occ-num" aria-hidden="true">02</span>
           <a class="occasion" href="#quote" data-occasion="Church event" aria-labelledby="occ-church-name occ-church-go" aria-describedby="occ-church-text">
             <img class="occ-media" src="assets/img/stock/occasion-church-640.jpg"
                  srcset="assets/img/stock/occasion-church-640.jpg 640w, assets/img/stock/occasion-church-1100.jpg 1100w"
-                 sizes="(max-width: 760px) 50vw, (max-width: 1080px) 34vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
-            <span class="occ-icon"><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg></span>
-            <span class="occ-tab" aria-hidden="true">Churches</span>
-            <span class="occ-body">
-              <span class="occ-index" aria-hidden="true">02</span>
-              <strong class="occ-name" id="occ-church-name">Churches</strong>
+                 sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
+            <strong class="occ-name" id="occ-church-name">Churches</strong>
+            <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+            <span class="occ-cap">
               <span class="occ-text" id="occ-church-text">Services, conferences, revivals and pilgrimages.</span>
-              <span class="occ-cta" id="occ-church-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="occ-link" id="occ-church-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
             </span>
           </a>
         </li>
-        <li class="occ reveal" style="--pos:46% 62%;--d:0.12s">
+        <li class="occ reveal is-open" style="--pos:46% 60%;--d:0.12s">
+          <span class="occ-num" aria-hidden="true">03</span>
           <a class="occasion" href="#quote" data-occasion="School trip" aria-labelledby="occ-school-name occ-school-go" aria-describedby="occ-school-text">
             <img class="occ-media" src="assets/img/stock/occasion-school-640.jpg"
                  srcset="assets/img/stock/occasion-school-640.jpg 640w, assets/img/stock/occasion-school-1100.jpg 1100w"
-                 sizes="(max-width: 760px) 50vw, (max-width: 1080px) 34vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
-            <span class="occ-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></span>
-            <span class="occ-tab" aria-hidden="true">Schools</span>
-            <span class="occ-body">
-              <span class="occ-index" aria-hidden="true">03</span>
-              <strong class="occ-name" id="occ-school-name">Schools</strong>
+                 sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
+            <strong class="occ-name" id="occ-school-name">Schools</strong>
+            <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+            <span class="occ-cap">
               <span class="occ-text" id="occ-school-text">Excursions, sports days, camps and tours.</span>
-              <span class="occ-cta" id="occ-school-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="occ-link" id="occ-school-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
             </span>
           </a>
         </li>
         <li class="occ reveal" style="--pos:40% 60%;--d:0.18s">
+          <span class="occ-num" aria-hidden="true">04</span>
           <a class="occasion" href="#quote" data-occasion="Sports club or tournament" aria-labelledby="occ-sports-name occ-sports-go" aria-describedby="occ-sports-text">
             <img class="occ-media" src="assets/img/stock/occasion-sports-640.jpg"
                  srcset="assets/img/stock/occasion-sports-640.jpg 640w, assets/img/stock/occasion-sports-1100.jpg 1100w"
-                 sizes="(max-width: 760px) 50vw, (max-width: 1080px) 34vw, 560px" width="1100" height="625" loading="lazy" decoding="async" alt="">
-            <span class="occ-icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>
-            <span class="occ-tab" aria-hidden="true">Sports clubs</span>
-            <span class="occ-body">
-              <span class="occ-index" aria-hidden="true">04</span>
-              <strong class="occ-name" id="occ-sports-name">Sports clubs</strong>
+                 sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="625" loading="lazy" decoding="async" alt="">
+            <strong class="occ-name" id="occ-sports-name">Sports clubs</strong>
+            <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+            <span class="occ-cap">
               <span class="occ-text" id="occ-sports-text">Team and supporter travel for match and tournament days.</span>
-              <span class="occ-cta" id="occ-sports-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="occ-link" id="occ-sports-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
             </span>
           </a>
         </li>
         <li class="occ reveal" style="--pos:50% 34%;--d:0.24s">
+          <span class="occ-num" aria-hidden="true">05</span>
           <a class="occasion" href="#quote" data-occasion="Corporate or staff transport" aria-labelledby="occ-corporate-name occ-corporate-go" aria-describedby="occ-corporate-text">
             <img class="occ-media" src="assets/img/stock/occasion-corporate-640.jpg"
                  srcset="assets/img/stock/occasion-corporate-640.jpg 640w, assets/img/stock/occasion-corporate-1100.jpg 1100w"
-                 sizes="(max-width: 760px) 50vw, (max-width: 1080px) 34vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
-            <span class="occ-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
-            <span class="occ-tab" aria-hidden="true">Corporate &amp; staff</span>
-            <span class="occ-body">
-              <span class="occ-index" aria-hidden="true">05</span>
-              <strong class="occ-name" id="occ-corporate-name">Corporate &amp; staff</strong>
+                 sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
+            <strong class="occ-name" id="occ-corporate-name">Corporate &amp; staff</strong>
+            <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+            <span class="occ-cap">
               <span class="occ-text" id="occ-corporate-text">Staff transport, conferences and year-end functions.</span>
-              <span class="occ-cta" id="occ-corporate-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="occ-link" id="occ-corporate-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
             </span>
           </a>
         </li>
         <li class="occ reveal" style="--pos:53% 62%;--d:0.30s">
+          <span class="occ-num" aria-hidden="true">06</span>
           <a class="occasion" href="#quote" data-occasion="Wedding or family event" aria-labelledby="occ-family-name occ-family-go" aria-describedby="occ-family-text">
             <img class="occ-media" src="assets/img/stock/occasion-family-640.jpg"
                  srcset="assets/img/stock/occasion-family-640.jpg 640w, assets/img/stock/occasion-family-1100.jpg 1100w"
-                 sizes="(max-width: 760px) 50vw, (max-width: 1080px) 34vw, 560px" width="1100" height="729" loading="lazy" decoding="async" alt="">
-            <span class="occ-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
-            <span class="occ-tab" aria-hidden="true">Families &amp; events</span>
-            <span class="occ-body">
-              <span class="occ-index" aria-hidden="true">06</span>
-              <strong class="occ-name" id="occ-family-name">Families &amp; events</strong>
+                 sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="729" loading="lazy" decoding="async" alt="">
+            <strong class="occ-name" id="occ-family-name">Families &amp; events</strong>
+            <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+            <span class="occ-cap">
               <span class="occ-text" id="occ-family-text">Weddings, reunions, celebrations and getaways.</span>
-              <span class="occ-cta" id="occ-family-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="occ-link" id="occ-family-go">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
             </span>
           </a>
         </li>
       </ul>
+    </div>
+
+    <!-- Words band: the trips we run, drifting slowly (two copies for a seamless loop; paused off screen) -->
+    <div class="hire-marquee" aria-hidden="true">
+      <div class="hire-marquee-track"><span>Memorial services</span><i></i><span>Choir tours</span><i></i><span>Church conferences</span><i></i><span>Revivals</span><i></i><span>School excursions</span><i></i><span>Sports days</span><i></i><span>Tournaments</span><i></i><span>Staff transport</span><i></i><span>Year-end functions</span><i></i><span>Weddings</span><i></i><span>Family reunions</span><i></i><span>Pilgrimages</span><i></i><span>Memorial services</span><i></i><span>Choir tours</span><i></i><span>Church conferences</span><i></i><span>Revivals</span><i></i><span>School excursions</span><i></i><span>Sports days</span><i></i><span>Tournaments</span><i></i><span>Staff transport</span><i></i><span>Year-end functions</span><i></i><span>Weddings</span><i></i><span>Family reunions</span><i></i><span>Pilgrimages</span><i></i></div>
     </div>
   </section>
 
   <!-- ============ How it works ============ -->
   <section class="section process" id="how-it-works" aria-labelledby="process-title">
     <svg class="process-burst" aria-hidden="true"><use href="#mark"/></svg>
-    <div class="container process-grid">
-      <div class="process-copy">
-        <p class="eyebrow eyebrow-light reveal">How it works</p>
-        <h2 id="process-title" class="section-title reveal">Tell us about your trip. We'll handle the rest.</h2>
-        <p class="section-lede reveal">Send your trip details in one go, with no back-and-forth phone calls. We check which buses are free and come back to you with a quote.</p>
-        <div class="process-actions reveal">
-          <a class="btn btn-gold btn-lg" href="#quote">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="process-call" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>063 495 0211</a>
+    <div class="container">
+      <div class="process-head">
+        <div>
+          <p class="eyebrow eyebrow-light reveal">How it works</p>
+          <h2 id="process-title" class="section-title reveal">Tell us about your trip. We'll handle the rest.</h2>
+        </div>
+        <div class="process-side reveal" style="--d:.08s">
+          <p class="section-lede">Send your trip details in one go, with no back-and-forth phone calls. We check which buses are free and come back to you with a quote.</p>
+          <div class="process-actions">
+            <a class="btn btn-gold btn-lg" href="#quote">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="process-call" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>063 495 0211</a>
+          </div>
         </div>
       </div>
 
-      <ol class="steps">
-        <li class="reveal"><span class="step-num">01</span><div><strong>Share your trip</strong><span>Date, pick-up, destination, group size and type of trip.</span></div></li>
-        <li class="reveal" style="--d:.08s"><span class="step-num">02</span><div><strong>Get your quote</strong><span>We confirm bus availability and send your quote by phone or email.</span></div></li>
-        <li class="reveal" style="--d:.16s"><span class="step-num">03</span><div><strong>Confirm and travel</strong><span>Accept the quote and we assign your bus and driver.</span></div></li>
+      <!-- The explainer film: drawn in HTML and SVG and played by a timeline in main.js (no video file).
+           The chapter list under it carries the same three steps as text. -->
+      <figure class="film reveal" data-film>
+        <figcaption class="sr-only">A short animation of the three steps listed below: a trip request is filled in and sent, LCS checks the date and sends a quote by phone or email, and once the quote is accepted the bus arrives.</figcaption>
+        <div class="film-stage" aria-hidden="true">
+          <div class="fs-ground"></div>
+          <div class="fs-world fx">
+            <div class="fs-road">
+              <div class="fs-sun-clip"><svg class="fs-sun"><use href="#emblem"/></svg></div>
+              <div class="fs-pan fs-ridge"><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 150C120 140 220 120 320 96 380 84 430 80 520 78L900 70C980 68 1040 74 1100 86 1180 100 1260 110 1380 104 1500 98 1600 70 1720 64L2050 58C2150 60 2250 80 2400 96V200H0Z"/></svg></div>
+              <div class="fs-pan fs-hills"><svg class="fs-hills-shape" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 130C150 110 260 104 380 116 520 130 640 150 800 138 940 128 1050 96 1200 100 1360 104 1460 132 1600 130 1760 128 1880 104 2040 110 2180 116 2300 132 2400 128V200H0Z"/></svg><svg class="fs-tree" viewBox="0 0 100 62" style="left:14em;width:5.6em"><path d="M6 20C14 11 32 7 50 8s36 3 44 12c-9 4-26 6-44 5S15 24 6 20Z"/><path d="M47 24l-2 14-9 24h6l7-17 3 17h6l-4-21 9-13h-5l-6 9 0-13z"/></svg><svg class="fs-tree" viewBox="0 0 100 62" style="left:47em;width:3.6em;transform:scaleX(-1)"><path d="M6 20C14 11 32 7 50 8s36 3 44 12c-9 4-26 6-44 5S15 24 6 20Z"/><path d="M47 24l-2 14-9 24h6l7-17 3 17h6l-4-21 9-13h-5l-6 9 0-13z"/></svg><svg class="fs-tree" viewBox="0 0 100 62" style="left:88em;width:6.4em"><path d="M6 20C14 11 32 7 50 8s36 3 44 12c-9 4-26 6-44 5S15 24 6 20Z"/><path d="M47 24l-2 14-9 24h6l7-17 3 17h6l-4-21 9-13h-5l-6 9 0-13z"/></svg><svg class="fs-tree" viewBox="0 0 100 62" style="left:121em;width:4.2em;transform:scaleX(-1)"><path d="M6 20C14 11 32 7 50 8s36 3 44 12c-9 4-26 6-44 5S15 24 6 20Z"/><path d="M47 24l-2 14-9 24h6l7-17 3 17h6l-4-21 9-13h-5l-6 9 0-13z"/></svg></div>
+              <div class="fs-pan fs-verge"><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 30C60 26 90 34 150 30S260 22 330 28 470 36 540 30 680 22 760 27 900 35 980 30 1120 22 1200 28 1340 35 1420 30 1560 23 1640 28 1780 34 1860 30 2000 24 2080 28 2220 34 2300 30 2400 27V60H0Z"/></svg></div>
+              <i class="fs-asphalt"></i>
+              <i class="fs-pan fs-dashes"></i>
+              <i class="fs-yellow"></i>
+              <div class="fs-bus">
+                <i class="fs-bus-shadow"></i>
+                <div class="fs-bus-body">
+                  <img src="assets/img/lcs-bus-1200.webp" srcset="assets/img/lcs-bus-640.webp 640w, assets/img/lcs-bus-1200.webp 1200w" sizes="(max-width: 760px) 340px, 560px" alt="" width="1200" height="298" loading="lazy" decoding="async">
+                  <i class="fs-bus-grade"></i>
+                  <i class="fs-bus-sheen"></i>
+                </div>
+                <img class="fs-wheel fs-wheel-r" src="assets/img/lcs-bus-wheel-rear.webp" alt="" width="100" height="100" loading="lazy" decoding="async">
+                <img class="fs-wheel fs-wheel-f" src="assets/img/lcs-bus-wheel-front.webp" alt="" width="100" height="100" loading="lazy" decoding="async">
+              </div>
+              <div class="fs-tags">
+                <span class="fs-tag fs-tag-bus"><svg class="icon"><use href="#i-check"/></svg>Bus assigned</span>
+                <span class="fs-tag fs-tag-driver"><svg class="icon"><use href="#i-check"/></svg>PrDP-licensed driver</span>
+              </div>
+              <i class="fs-vignette"></i>
+            </div>
+
+            <div class="fs-titles">
+              <div class="fs-title fs-t1"><span class="fs-num fx">01</span><p class="fs-head"><span class="mr"><span>Share</span></span> <span class="mr"><span>your trip.</span></span></p><p class="fs-sub fx">Date, pick-up, destination, group size and type of trip.</p></div>
+              <div class="fs-title fs-t2"><span class="fs-num fx">02</span><p class="fs-head"><span class="mr"><span>Get your</span></span> <span class="mr"><span>quote.</span></span></p><p class="fs-sub fx">We confirm bus availability and send your quote by phone or email.</p></div>
+              <div class="fs-title fs-t3"><span class="fs-num fx">03</span><p class="fs-head"><span class="mr"><span>Confirm</span></span> <span class="mr"><span>and travel.</span></span></p><p class="fs-sub fx">Accept the quote and we assign your bus and driver.</p></div>
+              <div class="fs-title fs-tend"><p class="fs-head"><span class="mr"><span>You travel.</span></span> <span class="mr"><span>We handle</span></span> <span class="mr"><span>the rest.</span></span></p><p class="fs-sub fs-cta fx">Request a quote<i></i>063 495 0211</p></div>
+            </div>
+
+            <div class="fs-panel">
+              <div class="fs-card fs-trip">
+                <div class="fs-card-head"><svg class="fs-card-mark"><use href="#emblem"/></svg>New trip request</div>
+                <div class="fs-field fs-f1"><span class="fs-label">Date and time</span><span class="fs-value"><span class="fs-typed">Fri 12 March, 07:00</span></span><i class="fs-rule"></i></div>
+                <div class="fs-field fs-f2"><span class="fs-label">Pick-up</span><span class="fs-value"><span class="fs-typed">Block L, Soshanguve</span></span><i class="fs-rule"></i></div>
+                <div class="fs-field fs-f3"><span class="fs-label">Destination</span><span class="fs-value"><span class="fs-typed">Maropeng, Cradle of Humankind</span></span><i class="fs-rule"></i></div>
+                <div class="fs-field fs-f4"><span class="fs-label">Group size</span><span class="fs-value"><span class="fs-count">60 people</span></span><i class="fs-rule"></i></div>
+                <div class="fs-field fs-f5"><span class="fs-label">Type of trip</span><span class="fs-chips"><span>Funeral</span><span>Church</span><span class="fs-pick">School trip</span><span class="fs-chip-extra">Sports</span></span></div>
+                <span class="fs-send">Send request<svg class="icon"><use href="#i-arrow"/></svg></span>
+              </div>
+
+              <div class="fs-route">
+                <i class="fs-route-line"></i>
+                <span class="fs-hub fx"><svg class="fs-hub-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><svg class="fs-hub-mark"><use href="#emblem"/></svg><span class="fs-hub-label fx">Request received</span></span>
+                <span class="fs-ticket"><span class="fs-ticket-in"><svg class="icon"><use href="#i-mail"/></svg><span>Trip request<span class="fs-ticket-more"> · 60 people</span></span></span></span>
+              </div>
+
+              <div class="fs-cal">
+                <div class="fs-cal-head"><span><svg class="icon"><use href="#i-calendar"/></svg>Checking buses</span><span>March</span></div>
+                <div class="fs-days"><span><small>Mon</small><b>8</b></span><span><small>Tue</small><b>9</b></span><span><small>Wed</small><b>10</b></span><span><small>Thu</small><b>11</b></span><span class="fs-day-pick"><small>Fri</small><b>12</b></span><span><small>Sat</small><b>13</b></span><span><small>Sun</small><b>14</b></span><i class="fs-cal-pick"></i></div>
+                <div class="fs-avail"><img class="fs-avail-bus" src="assets/img/lcs-bus-640.webp" alt="" width="640" height="159" loading="lazy" decoding="async"><span>Full-size bus</span><b><span class="fs-avail-wait">Checking…</span><span class="fs-avail-ok"><svg class="icon"><use href="#i-check"/></svg>Available</span></b></div>
+              </div>
+
+              <div class="fs-card fs-quote">
+                <div class="fs-quote-head"><span class="fs-label">Your quote</span><svg class="fs-card-mark"><use href="#emblem"/></svg></div>
+                <p class="fs-quote-title">School trip, 60 people</p>
+                <dl class="fs-quote-rows">
+                  <div><dt>Route</dt><dd>Soshanguve to Maropeng</dd></div>
+                  <div><dt>Date</dt><dd>Fri 12 March, 07:00</dd></div>
+                  <div><dt>Bus</dt><dd>Full-size, with driver</dd></div>
+                </dl>
+                <div class="fs-quote-foot">
+                  <div class="fs-sent"><span class="fs-label">Sent by</span><span class="fs-chan fs-chan-phone"><svg class="icon"><use href="#i-phone"/></svg>Phone</span><span class="fs-chan fs-chan-mail"><svg class="icon"><use href="#i-mail"/></svg>Email</span></div>
+                  <span class="fs-accept"><span class="fs-accept-a">Accept quote</span><span class="fs-accept-b"><svg class="icon"><use href="#i-check"/></svg>Quote accepted</span><i class="fs-tap"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fs-hud"><span><svg class="fs-hud-mark"><use href="#emblem"/></svg>Private bus hire</span><span><b class="fs-step">01</b> / 03</span></div>
+        </div>
+        <button class="film-toggle" type="button" data-film-toggle aria-label="Pause the animation">
+          <svg class="film-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="film-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z"/></svg>
+        </button>
+      </figure>
+
+      <ol class="film-chapters">
+        <li class="chapter"><span class="chapter-bar"><i></i></span><button class="chapter-btn" type="button" data-chapter="0"><span class="chapter-num">01</span><strong>Share your trip</strong></button><p>Date, pick-up, destination, group size and type of trip.</p></li>
+        <li class="chapter"><span class="chapter-bar"><i></i></span><button class="chapter-btn" type="button" data-chapter="1"><span class="chapter-num">02</span><strong>Get your quote</strong></button><p>We confirm bus availability and send your quote by phone or email.</p></li>
+        <li class="chapter"><span class="chapter-bar"><i></i></span><button class="chapter-btn" type="button" data-chapter="2"><span class="chapter-num">03</span><strong>Confirm and travel</strong></button><p>Accept the quote and we assign your bus and driver.</p></li>
       </ol>
     </div>
   </section>
@@ -905,6 +1000,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026-12-26a" defer></script>
+<script src="assets/js/main.js?v=2026-12-28b" defer></script>
 </body>
 </html>
