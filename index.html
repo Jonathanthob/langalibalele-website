@@ -29,9 +29,31 @@
   <link rel="preload" as="image" href="assets/img/hero-depot-wide.jpg" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/img/hero-depot-tall.jpg" media="(max-width: 760px)">
   <!-- Change ?v= whenever styles.css or main.js changes, so browsers fetch the new file -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-28b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-28e">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script>
+    /* Welcome intro: plays on every load and reload (not for crawlers). A tab opened in the background
+       holds it until the tab is shown. main.js runs the exit. If main.js has not taken over by the time
+       the page is parsed, the intro goes at once; the timer is a last resort. */
+    (function (d) {
+      if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+      d.classList.add('welcome-on', 'welcome-hold');
+      new Image().src = 'assets/img/logo-wordmark-light.webp';
+      function bail() { d.classList.remove('welcome-on', 'welcome-hold', 'welcome-wait'); }
+      function shown() { setTimeout(bail, 12000); }
+      if (document.visibilityState === 'hidden') {
+        d.classList.add('welcome-wait');
+        document.addEventListener('visibilitychange', function seen() {
+          if (document.visibilityState !== 'visible') return;
+          document.removeEventListener('visibilitychange', seen);
+          d.classList.remove('welcome-wait');
+          shown();
+        });
+      } else shown();
+      document.addEventListener('DOMContentLoaded', function () { if (!window.lcsWelcome) bail(); });
+    })(document.documentElement);
+  </script>
 
   <!-- Structured business data. Confirm address and phone with LCS before launch (audit questions 2 and 3). -->
   <script type="application/ld+json">
@@ -63,6 +85,89 @@
   </script>
 </head>
 <body id="top">
+
+<!-- Welcome intro: plays on every load, then opens onto the page from the moon in the logo.
+     The script in <head> decides whether it shows; main.js runs the exit. -->
+<div class="welcome" data-welcome aria-hidden="true">
+  <div class="wl-ground"></div>
+  <div class="wl-field"></div>
+  <div class="wl-stage">
+    <div class="wl-lockup">
+      <svg class="wl-emblem" viewBox="0 0 247 286" focusable="false">
+        <defs>
+          <linearGradient id="wl-moon-gold" gradientUnits="userSpaceOnUse" x1="90" y1="110" x2="190" y2="230"><stop offset="0" stop-color="#F0DC96"/><stop offset=".55" stop-color="#E2C870"/><stop offset="1" stop-color="#C9AC56"/></linearGradient>
+          <linearGradient id="wl-ray-gold" gradientUnits="userSpaceOnUse" x1="10" y1="110" x2="100" y2="280"><stop offset="0" stop-color="#DDB848"/><stop offset=".6" stop-color="#C9A436"/><stop offset="1" stop-color="#A8841F"/></linearGradient>
+        </defs>
+        <path class="wl-ray" style="--i:0" fill="#F4EFE4" d="M242.27 4.5L173.95 107.5L153.5 103.15L153.41 101.5Z"/>
+        <path class="wl-ray" style="--i:1" fill="#F4EFE4" d="M138.97 29.5L140.75 32.5L142.84 102.5L123.5 106.28Z"/>
+        <path class="wl-ray" style="--i:2" fill="#F4EFE4" d="M87.44 78.5L114.5 109.72L104.5 115.69L102.17 115.5Z"/>
+        <path class="wl-ray" style="--i:3" fill="url(#wl-ray-gold)" d="M73.2 113.5L76.5 113.18L76.95 116.5L74.5 116.73Z"/>
+        <path class="wl-ray" style="--i:4" fill="url(#wl-ray-gold)" d="M36.02 114.5L88.18 130.5L80.5 142.93Z"/>
+        <path class="wl-ray" style="--i:5" fill="url(#wl-ray-gold)" d="M4.06 159.5L78.5 158.91L77.79 174.5Z"/>
+        <path class="wl-ray" style="--i:6" fill="url(#wl-ray-gold)" d="M77.3 180.5L82.5 196.04L24.19 200.5Z"/>
+        <path class="wl-ray" style="--i:7" fill="url(#wl-ray-gold)" d="M86.15 200.5L87.5 200.26L103.03 217.5L7.45 281.5Z"/>
+        <path class="wl-moon" fill="url(#wl-moon-gold)" d="M181.84 125.12A57.39 57.39 0 1 0 190.29 201.96A46.52 46.52 0 1 1 181.84 125.12Z"/>
+        <g class="wl-dots" fill="#F4EFE4">
+          <circle style="--t:0.00" cx="105.72" cy="84.71" r="2.42"/>
+          <circle style="--t:0.07" cx="82.6" cy="91.87" r="2.21"/>
+          <circle style="--t:0.08" cx="110.97" cy="74.27" r="2.86"/>
+          <circle style="--t:0.14" cx="62.16" cy="102.84" r="2.1"/>
+          <circle style="--t:0.17" cx="117.31" cy="63.97" r="3.04"/>
+          <circle style="--t:0.19" cx="66.64" cy="90.95" r="2.81"/>
+          <circle style="--t:0.20" cx="96.15" cy="69.08" r="3.94"/>
+          <circle style="--t:0.21" cx="51.53" cy="105.18" r="2.5"/>
+          <circle style="--t:0.25" cx="72.75" cy="78.25" r="3.2"/>
+          <circle style="--t:0.26" cx="124.64" cy="53.83" r="2.88"/>
+          <circle style="--t:0.29" cx="103.12" cy="56.83" r="4.37"/>
+          <circle style="--t:0.29" cx="51.88" cy="92.97" r="2.59"/>
+          <circle style="--t:0.33" cx="78.54" cy="64.56" r="4.27"/>
+          <circle style="--t:0.33" cx="29.83" cy="123.07" r="1.06"/>
+          <circle style="--t:0.37" cx="54.97" cy="78.6" r="3.33"/>
+          <circle style="--t:0.37" cx="38.64" cy="98.12" r="2.37"/>
+          <circle style="--t:0.39" cx="131.07" cy="41" r="3.08"/>
+          <circle style="--t:0.39" cx="110.43" cy="44.68" r="4.49"/>
+          <circle style="--t:0.39" cx="20.85" cy="132.35" r="1.71"/>
+          <circle style="--t:0.41" cx="28.66" cy="107.29" r="2.21"/>
+          <circle style="--t:0.42" cx="84.83" cy="50.9" r="4.38"/>
+          <circle style="--t:0.43" cx="14.72" cy="144.01" r="1.33"/>
+          <circle style="--t:0.45" cx="41.67" cy="82.61" r="2.8"/>
+          <circle style="--t:0.45" cx="60.47" cy="64.07" r="3.47"/>
+          <circle style="--t:0.47" cx="17.86" cy="116.9" r="2.08"/>
+          <circle style="--t:0.50" cx="116.89" cy="32.8" r="4.34"/>
+          <circle style="--t:0.51" cx="91.99" cy="38.55" r="4.41"/>
+          <circle style="--t:0.52" cx="27.81" cy="89.3" r="2.32"/>
+          <circle style="--t:0.54" cx="44.53" cy="67.14" r="2.9"/>
+          <circle style="--t:0.54" cx="65.44" cy="49.81" r="4.06"/>
+          <circle style="--t:0.61" cx="123.34" cy="20.86" r="3.4"/>
+          <circle style="--t:0.62" cx="99.29" cy="25.74" r="4.43"/>
+          <circle style="--t:0.62" cx="29.47" cy="71.84" r="1.32"/>
+          <circle style="--t:0.63" cx="48.97" cy="51.7" r="2.96"/>
+          <circle style="--t:0.63" cx="72.46" cy="35.89" r="4.16"/>
+          <circle style="--t:0.70" cx="33.38" cy="56.53" r="2"/>
+          <circle style="--t:0.72" cx="54.32" cy="36.71" r="3.47"/>
+          <circle style="--t:0.72" cx="107.08" cy="13.25" r="4.04"/>
+          <circle style="--t:0.74" cx="79.3" cy="20.72" r="4.12"/>
+          <circle style="--t:0.81" cx="36.8" cy="39.37" r="1.14"/>
+          <circle style="--t:0.83" cx="60.98" cy="20.66" r="3.34"/>
+          <circle style="--t:0.83" cx="87.54" cy="8.42" r="3.73"/>
+          <circle style="--t:0.89" cx="44.78" cy="23.79" r="1.58"/>
+          <circle style="--t:0.93" cx="69.19" cy="6.34" r="3.27"/>
+          <circle style="--t:1.00" cx="50.98" cy="8.18" r="1.47"/>
+        </g>
+        <circle class="wl-core" cx="143.9" cy="168.2" r="2" fill="none"/>
+      </svg>
+      <span class="wl-word wl-word-1"></span>
+      <span class="wl-word wl-word-2"></span>
+      <span class="wl-sheen"></span>
+    </div>
+    <div class="wl-foot">
+      <i class="wl-rule"></i>
+      <p class="wl-hello"><span class="wl-pair"><span style="--i:0">Sawubona</span><span style="--i:1">Dumela</span></span><span class="wl-pair"><span style="--i:2">Thobela</span><span style="--i:3">Welcome</span></span></p>
+    </div>
+  </div>
+  <i class="wl-ring"></i>
+  <i class="wl-clock"></i>
+</div>
 
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -651,7 +756,10 @@
   </section>
 
   <!-- ============ Standards ============ -->
-  <section class="section standards" id="standards" aria-labelledby="standards-title">
+  <!-- Four standards as live cards. Each visual is decorative (aria-hidden): the words carry the
+       meaning. main.js plays each card once as it comes into view (again on hover or tap) and ticks
+       its box in the bar below. Times, routes and reports in the visuals are illustrations. -->
+  <section class="section standards" id="standards" aria-labelledby="standards-title" data-standards>
     <div class="container">
       <div class="section-head section-head--split">
         <div>
@@ -661,34 +769,145 @@
         <p class="section-lede reveal">Commuters can't wait for a late bus, and neither can a funeral procession or a school trip. The routines that keep our daily routes running are the same ones behind every private hire.</p>
       </div>
 
-      <figure class="panorama reveal">
-        <img src="assets/img/depot-lineup.jpg" width="1800" height="900" loading="lazy" decoding="async"
-             alt="Four Langalibalele buses, fleet numbers 1016, 1007, 1018 and 1012, parked in a row at the depot">
-        <figcaption><span class="dot" aria-hidden="true"></span>Buses 1016, 1007, 1018 and 1012 at the Soshanguve depot</figcaption>
-      </figure>
+      <ul class="std-grid" role="list">
+        <li class="std std--dark std--wide reveal" data-std="cred">
+          <div class="std-copy">
+            <span class="std-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Professional drivers</h3>
+              <p>Every driver holds a valid Professional Driving Permit (PrDP), the legal requirement for carrying passengers in South Africa.</p>
+            </div>
+          </div>
+          <div class="std-visual cred-scene" aria-hidden="true">
+            <svg class="dot-fan std-fan" viewBox="0 0 134 155" width="134" height="155" focusable="false">
+              <circle cx="62.19" cy="9.34" r="3.27" style="--t:1.63s"/><circle cx="80.54" cy="11.42" r="3.73" style="--t:1.43s"/><circle cx="43.98" cy="11.18" r="1.47" style="--t:1.80s"/><circle cx="100.08" cy="16.25" r="4.04" style="--t:1.21s"/><circle cx="72.30" cy="23.72" r="4.12" style="--t:1.30s"/><circle cx="53.98" cy="23.66" r="3.34" style="--t:1.49s"/><circle cx="116.34" cy="23.86" r="3.40" style="--t:0.98s"/><circle cx="92.29" cy="28.74" r="4.43" style="--t:1.04s"/><circle cx="37.78" cy="26.79" r="1.58" style="--t:1.64s"/><circle cx="109.89" cy="35.80" r="4.34" style="--t:0.79s"/><circle cx="65.46" cy="38.89" r="4.16" style="--t:1.13s"/><circle cx="47.32" cy="39.71" r="3.47" style="--t:1.34s"/><circle cx="84.99" cy="41.55" r="4.41" style="--t:0.88s"/><circle cx="29.80" cy="42.37" r="1.14" style="--t:1.54s"/><circle cx="124.07" cy="44.00" r="3.08" style="--t:0.57s"/><circle cx="103.43" cy="47.68" r="4.49" style="--t:0.62s"/><circle cx="58.44" cy="52.81" r="4.06" style="--t:1.01s"/><circle cx="77.83" cy="53.90" r="4.38" style="--t:0.76s"/><circle cx="41.97" cy="54.70" r="2.96" style="--t:1.21s"/><circle cx="117.64" cy="56.83" r="2.88" style="--t:0.36s"/><circle cx="96.12" cy="59.83" r="4.37" style="--t:0.47s"/><circle cx="26.38" cy="59.53" r="2.00" style="--t:1.39s"/><circle cx="53.47" cy="67.07" r="3.47" style="--t:0.89s"/><circle cx="71.54" cy="67.56" r="4.27" style="--t:0.63s"/><circle cx="110.31" cy="66.97" r="3.04" style="--t:0.23s"/><circle cx="37.53" cy="70.14" r="2.90" style="--t:1.10s"/><circle cx="89.15" cy="72.08" r="3.94" style="--t:0.35s"/><circle cx="22.47" cy="74.84" r="1.32" style="--t:1.29s"/><circle cx="103.97" cy="77.27" r="2.86" style="--t:0.11s"/><circle cx="47.97" cy="81.60" r="3.33" style="--t:0.81s"/><circle cx="65.75" cy="81.25" r="3.20" style="--t:0.54s"/><circle cx="34.67" cy="85.61" r="2.80" style="--t:0.99s"/><circle cx="98.72" cy="87.71" r="2.42" style="--t:0.00s"/><circle cx="20.81" cy="92.30" r="2.32" style="--t:1.18s"/><circle cx="59.64" cy="93.95" r="2.81" style="--t:0.50s"/><circle cx="75.60" cy="94.87" r="2.21" style="--t:0.23s"/><circle cx="44.88" cy="95.97" r="2.59" style="--t:0.73s"/><circle cx="31.64" cy="101.12" r="2.37" style="--t:0.92s"/><circle cx="55.16" cy="105.84" r="2.10" style="--t:0.47s"/><circle cx="44.53" cy="108.18" r="2.50" style="--t:0.64s"/><circle cx="21.66" cy="110.29" r="2.21" style="--t:1.05s"/><circle cx="10.86" cy="119.90" r="2.08" style="--t:1.21s"/><circle cx="22.83" cy="126.07" r="1.06" style="--t:0.97s"/><circle cx="13.85" cy="135.35" r="1.71" style="--t:1.12s"/><circle cx="7.72" cy="147.01" r="1.33" style="--t:1.23s"/>
+            </svg>
+            <div class="cred">
+              <div class="cred-top">
+                <svg class="cred-mark"><use href="#emblem"/></svg>
+                <span class="cred-org">Langalibalele<small>Driver credentials</small></span>
+                <i class="cred-chip"></i>
+              </div>
+              <div class="cred-mid">
+                <span class="cred-photo"><svg class="icon"><use href="#i-user"/></svg></span>
+                <span class="cred-fields">
+                  <span class="cred-field"><small>Permit</small><b>PrDP · Passengers (P)</b></span>
+                  <span class="cred-field"><small>Status</small><b class="cred-valid"><svg class="icon"><use href="#i-check"/></svg>Valid</b></span>
+                </span>
+              </div>
+              <div class="cred-foot"><span>Soshanguve depot</span><i class="cred-code"></i></div>
+              <i class="cred-sheen"></i>
+            </div>
+            <svg class="cred-stamp" viewBox="0 0 120 120" focusable="false">
+              <defs><path id="std-stamp-ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+              <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1"/>
+              <text><textPath href="#std-stamp-ring" textLength="276" lengthAdjust="spacing">PrDP CHECKED · PrDP CHECKED ·</textPath></text>
+              <use href="#emblem" x="45" y="43" width="30" height="35"/>
+            </svg>
+          </div>
+        </li>
 
-      <ul class="standards-grid">
-        <li class="reveal">
-          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-          <h3>Professional drivers</h3>
-          <p>Every driver holds a valid Professional Driving Permit (PrDP), the legal requirement for carrying passengers in South Africa.</p>
+        <li class="std std--light reveal" data-std="board" style="--d:.08s">
+          <div class="std-copy">
+            <span class="std-num" aria-hidden="true">02</span>
+            <h3>Timetable habits</h3>
+            <p>Our crews run fixed commuter timetables every day. Leaving on time is routine for them.</p>
+          </div>
+          <div class="std-visual board" aria-hidden="true">
+            <div class="board-panel">
+              <div class="board-head">
+                <span class="board-title"><svg class="icon"><use href="#i-clock"/></svg>Departures</span>
+                <b class="board-clock" data-board-clock>05:16</b>
+              </div>
+              <ol class="board-rows" data-board-rows>
+                <li class="board-row is-departed" style="--slot:0"><b>05:10</b><span>Route 03</span><em><svg class="icon"><use href="#i-check"/></svg>Departed</em></li>
+                <li class="board-row is-boarding" style="--slot:1"><b>05:20</b><span>Route 01</span><em>Boarding</em></li>
+                <li class="board-row" style="--slot:2"><b>05:30</b><span>Route 04</span><em>On time</em></li>
+                <li class="board-row" style="--slot:3"><b>05:40</b><span>Route 02</span><em>On time</em></li>
+              </ol>
+            </div>
+          </div>
         </li>
-        <li class="reveal" style="--d:.08s">
-          <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
-          <h3>Digital defect reporting</h3>
-          <p>Drivers report vehicle defects through a digital system, so every fault is logged, tracked and fixed.</p>
+
+        <li class="std std--light reveal" data-std="report">
+          <div class="std-copy">
+            <span class="std-num" aria-hidden="true">03</span>
+            <h3>Digital defect reporting</h3>
+            <p>Drivers report vehicle defects through a digital system, so every fault is logged, tracked and fixed.</p>
+          </div>
+          <div class="std-visual report" aria-hidden="true">
+            <div class="report-stack">
+              <div class="report-card">
+                <div class="report-head">
+                  <span class="report-tag"><svg class="icon"><use href="#i-clipboard"/></svg>Defect report</span>
+                  <span class="report-time">Logged by driver</span>
+                </div>
+                <div class="report-text"><span data-report-text>Passenger window latch loose</span><i class="report-caret"></i></div>
+                <ol class="report-track">
+                  <li><i><svg class="icon"><use href="#i-check"/></svg></i>Logged</li>
+                  <li><i><svg class="icon"><use href="#i-check"/></svg></i>In workshop</li>
+                  <li><i><svg class="icon"><use href="#i-check"/></svg></i>Fixed</li>
+                </ol>
+              </div>
+            </div>
+          </div>
         </li>
-        <li class="reveal" style="--d:.16s">
-          <svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg>
-          <h3>Biometric attendance</h3>
-          <p>Crews clock in biometrically, so we always know who is on duty and when.</p>
-        </li>
-        <li class="reveal" style="--d:.24s">
-          <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-          <h3>Timetable habits</h3>
-          <p>Our crews run fixed commuter timetables every day. Leaving on time is routine for them.</p>
+
+        <li class="std std--dark std--wide reveal" data-std="bio" style="--d:.08s">
+          <div class="std-copy">
+            <span class="std-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Biometric attendance</h3>
+              <p>Crews clock in biometrically, so we always know who is on duty and when.</p>
+            </div>
+          </div>
+          <div class="std-visual bio" aria-hidden="true">
+            <svg class="bio-emblem"><use href="#emblem"/></svg>
+            <div class="bio-pad">
+              <svg class="bio-print" viewBox="8 8 104 96" focusable="false">
+                <g class="bio-ridges">
+                <path pathLength="1" style="--i:0" d="M66.0 70.0A6.0 7.2 0 0 0 54.0 70.0"/>
+                <path pathLength="1" style="--i:1" d="M54.0 70.0V84"/>
+                <path pathLength="1" style="--i:2" d="M66.0 70.0V78"/>
+                <path pathLength="1" style="--i:3" d="M71.3 77.8A13.0 15.6 0 0 0 53.5 56.5"/>
+                <path pathLength="1" style="--i:4" d="M50.0 60.0A13.0 15.6 0 0 0 48.2 76.6"/>
+                <path pathLength="1" style="--i:5" d="M75.8 84.8A20.0 24.0 0 0 0 66.8 47.4"/>
+                <path pathLength="1" style="--i:6" d="M59.3 46.0A20.0 24.0 0 0 0 43.0 82.7"/>
+                <path pathLength="1" style="--i:7" d="M80.1 91.7A27.0 32.4 0 1 0 36.6 53.8"/>
+                <path pathLength="1" style="--i:8" d="M33.6 63.3A27.0 32.4 0 0 0 38.7 89.9"/>
+                <path pathLength="1" style="--i:9" d="M89.4 90.4A34.0 40.8 0 0 0 86.0 43.8"/>
+                <path pathLength="1" style="--i:10" d="M78.0 35.4A34.0 40.8 0 0 0 34.7 97.3"/>
+                <path pathLength="1" style="--i:11" d="M98.0 88.4A41.0 49.2 0 0 0 44.6 24.4"/>
+                <path pathLength="1" style="--i:12" d="M33.6 32.3A41.0 49.2 0 0 0 26.0 97.5"/>
+                <path pathLength="1" style="--i:13" d="M107.7 76.0A48.0 57.6 0 1 0 13.9 85.9"/>
+                </g>
+              </svg>
+              <i class="bio-scan"></i>
+            </div>
+            <div class="bio-side">
+              <span class="bio-ok"><svg class="icon"><use href="#i-check"/></svg>Clocked in · 04:52</span>
+              <ul class="bio-roster">
+                <li style="--i:0"><span class="bio-av"><svg class="icon"><use href="#i-user"/></svg></span><span class="bio-who">Driver<small>Route 01</small></span><b>04:46</b></li>
+                <li style="--i:1"><span class="bio-av"><svg class="icon"><use href="#i-user"/></svg></span><span class="bio-who">Driver<small>Route 03</small></span><b>04:49</b></li>
+                <li style="--i:2" class="bio-new"><span class="bio-av"><svg class="icon"><use href="#i-user"/></svg></span><span class="bio-who">Driver<small>Route 04</small></span><b>04:52</b></li>
+              </ul>
+            </div>
+          </div>
         </li>
       </ul>
+
+      <div class="std-bar reveal">
+        <span class="std-seal" aria-hidden="true"><svg><use href="#emblem"/></svg></span>
+        <p class="std-bar-title">Four standards, every trip.</p>
+        <ul class="std-checks" role="list">
+          <li data-check="cred"><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i>Licensed drivers</li>
+          <li data-check="board"><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i>On-time habits</li>
+          <li data-check="report"><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i>Defects tracked</li>
+          <li data-check="bio"><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i>Crew on record</li>
+        </ul>
+        <a class="hire-pill" href="#quote">Get a quote <span class="hire-pill-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
+      </div>
     </div>
   </section>
 
@@ -1000,6 +1219,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026-12-28b" defer></script>
+<script src="assets/js/main.js?v=2026-12-28e" defer></script>
 </body>
 </html>

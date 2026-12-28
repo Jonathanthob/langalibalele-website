@@ -32,6 +32,10 @@ The "How it works" film is not a video file. It is drawn in HTML and SVG inside 
 
 The coach in the film comes from the supplied LCS bus image (`assets/img/file_0000000018a89211a4ed6bb358c5e7bd.png`, not loaded by the page). It was cut into `lcs-bus-1200.webp` and `lcs-bus-640.webp`, plus two wheel discs, `lcs-bus-wheel-rear.webp` and `lcs-bus-wheel-front.webp`, that turn as the bus drives. If the bus image changes, those four files need to be made again.
 
+The "Our standards" cards have no photos. Each shows its standard at work in a small visual built in HTML: a permit card that gets stamped, a departures board that keeps time, a defect report that goes from logged to fixed, and a fingerprint clock-in. The times, routes and defects in them are illustrations, not real records. `main.js` plays each card once as it scrolls into view (search for "Our standards"); resting the mouse on a card or tapping it plays it again. In the console, `lcsStandards.play(lcsStandards.cards[0])` replays the first card.
+
+The welcome intro plays every time the site is opened or reloaded. The logo builds from its own shapes, then the page opens through a circle centred on the moon. It lasts about 3 seconds, and any click, tap, key press or scroll skips it. Search engines don't get it, and a tab opened in the background holds it until the tab is shown. With reduced motion turned on, the logo simply fades in and out. The markup is the `.welcome` block at the top of `<body>` in `index.html`. A small script in `<head>` decides whether it shows. The styles are under "Welcome intro" in `styles.css`, and `main.js` runs the exit. The lettering comes from `logo-wordmark-light.webp`, cut from `logo-light.png`. A vector (SVG) logo from LCS would make it sharper on high-resolution screens.
+
 ## Before launch
 
 - Remove the `noindex` robots tag from `index.html`. It keeps the preview out of search results.

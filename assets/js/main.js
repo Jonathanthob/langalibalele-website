@@ -29,6 +29,52 @@
     return pairs.filter(function (p) { return p[1]; }).map(function (p) { return p[0] + ': ' + p[1]; }).join('\n');
   }
 
+  /* ---------- Welcome intro ----------
+     The script in <head> shows it on every load. Here it leaves when its clock animation
+     ends, or straight away on any click, tap, key or scroll (none of which is blocked).
+     The page opens through an iris centred on the moon in the logo. */
+  (function () {
+    var root = document.documentElement;
+    var welcome = $('[data-welcome]');
+    if (!welcome) return;
+    if (!root.classList.contains('welcome-on')) { welcome.parentNode.removeChild(welcome); return; }
+    window.lcsWelcome = true;   // tells the script in <head> that the exit is handled here
+    var gone = false, skipOn = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    function done() {
+      if (welcome.parentNode) welcome.parentNode.removeChild(welcome);
+      root.classList.remove('welcome-on', 'welcome-hold');
+    }
+    function leave(quick) {
+      if (gone) return;
+      gone = true;
+      skipOn.forEach(function (t) { window.removeEventListener(t, skip, true); });
+      var core = $('.wl-core', welcome), r = core && core.getBoundingClientRect();
+      if (r && r.width) {   // aim the iris at the moon exactly as laid out
+        welcome.style.setProperty('--cx', (r.left + r.width / 2) + 'px');
+        welcome.style.setProperty('--cy', (r.top + r.height / 2) + 'px');
+      }
+      welcome.classList.add('is-out');
+      if (quick) welcome.classList.add('is-quick');
+      root.classList.remove('welcome-hold');
+      setTimeout(function () { welcome.classList.add('is-through'); }, 400);   // then clicks reach the page
+      welcome.addEventListener('animationend', function (e) { if (e.target === welcome) done(); });
+      setTimeout(done, quick ? 1100 : 1800);
+    }
+    function skip() { leave(true); }
+    skipOn.forEach(function (t) { window.addEventListener(t, skip, { capture: true, passive: true }); });
+    var clock = welcome.getAnimations && welcome.getAnimations({ subtree: true }).filter(function (a) { return a.animationName === 'wl-clock'; })[0];
+    if (clock) clock.finished.then(function () { leave(false); }, function () {});
+    // Fallback exit, timed from when the visitor can see the page (a background tab waits)
+    var waited = root.classList.contains('welcome-wait');
+    function fallback() { setTimeout(function () { leave(false); }, clock ? 5000 : waited ? 3200 : Math.max(600, 3200 - performance.now())); }
+    if (!waited) fallback();
+    else document.addEventListener('visibilitychange', function seen() {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', seen);
+      fallback();
+    });
+  })();
+
   /* ---------- Header and floating logo ----------
      At the top: the full header. Once the visitor scrolls, the logo glides to the
      top centre and floats there as the menu button (a FLIP animation: measure the
@@ -483,6 +529,156 @@
   } else {
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  /* ---------- Our standards: four live cards ----------
+     Each card plays once when most of it is on screen, by adding s1, s2… in turn (the CSS
+     draws each step), then ticks its box in the bar. Resting the mouse on a card, or tapping
+     it, plays it again. The departures board keeps time while it is on screen. With reduced
+     motion nothing moves: every card stays in its finished state. */
+  var stdSec = $('[data-standards]');
+  if (stdSec && !reduceMotion && 'IntersectionObserver' in window) (function () {
+    var cards = $$('[data-std]', stdSec), bar = $('.std-bar', stdSec);
+    var CHECK = '<svg class="icon"><use href="#i-check"/></svg>';
+    var STEPS = { cred: [0, 950, 1750, 2600], report: [0, 450, 1900, 2800, 3800], bio: [0, 1450, 2050] };
+    var defects = ['Passenger window latch loose', 'Interior light flickering', 'Wiper blade worn', 'Mirror bracket loose'], di = 0;
+    var finished = {};
+    bar.classList.add('js-std');
+
+    function tick(name) {
+      if (finished[name]) return;
+      finished[name] = true;
+      var box = $('[data-check="' + name + '"]', bar);
+      if (box) box.classList.add('is-done');
+      if (Object.keys(finished).length === cards.length) bar.classList.add('is-cleared');
+    }
+    function clear(card) {
+      (card._t || []).forEach(clearTimeout);
+      clearInterval(card._iv);
+      card._t = [];
+      for (var i = 1; i <= 6; i++) card.classList.remove('s' + i);
+      card.classList.remove('is-typing');
+    }
+    function typeDefect(card) {
+      var el = $('[data-report-text]', card), text = defects[di++ % defects.length], n = 0;
+      card.classList.add('is-typing');
+      card._iv = setInterval(function () {
+        el.textContent = text.slice(0, ++n);
+        if (n >= text.length) { clearInterval(card._iv); card.classList.remove('is-typing'); }
+      }, 1250 / text.length);
+    }
+    function play(card) {
+      var name = card.getAttribute('data-std');
+      if (name === 'board') { board.start(); return; }
+      if (card._busy) return;
+      var again = card._played;
+      clear(card);
+      card._busy = card._played = true;
+      var wait = again ? 600 : 0;   // a replay first lets the finished state fade back
+      STEPS[name].forEach(function (ms, k) {
+        card._t.push(setTimeout(function () {
+          card.classList.add('s' + (k + 1));
+          if (name === 'report' && k === 0) { $('[data-report-text]', card).textContent = ''; card.classList.add('is-typing'); }
+          if (name === 'report' && k === 1) typeDefect(card);
+        }, wait + ms));
+      });
+      var last = STEPS[name][STEPS[name].length - 1];
+      card._t.push(setTimeout(function () { card._busy = false; tick(name); }, wait + last + 700));
+    }
+
+    // Departures board: one minute every 0.7s; a bus boards four minutes before it leaves
+    var board = (function () {
+      var card = $('[data-std="board"]', stdSec);
+      if (!card) return { start: function () {}, stop: function () {} };
+      var clockEl = $('[data-board-clock]', card), list = $('[data-board-rows]', card);
+      var routes = ['Route 03', 'Route 01', 'Route 04', 'Route 02', 'Route 05', 'Route 06'];
+      var now = 5 * 60 + 16, next = 5 * 60 + 10, ri = 0, rows = [], timer = null;
+      function fmt(m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+      function addRow(slot) {
+        var li = document.createElement('li');
+        li.className = 'board-row';
+        li.style.setProperty('--slot', slot);
+        li.innerHTML = '<b>' + fmt(next) + '</b><span>' + routes[ri++ % routes.length] + '</span><em></em>';
+        list.appendChild(li);
+        rows.push({ t: next, el: li });
+        next += 10;
+        return li;
+      }
+      function paint() {
+        rows.forEach(function (r) {
+          var st = r.t <= now ? 'departed' : r.t - now <= 4 ? 'boarding' : 'ontime';
+          if (r.st === st) return;
+          r.st = st;
+          r.el.classList.toggle('is-departed', st === 'departed');
+          r.el.classList.toggle('is-boarding', st === 'boarding');
+          $('em', r.el).innerHTML = st === 'departed' ? CHECK + 'Departed' : st === 'boarding' ? 'Boarding' : 'On time';
+        });
+      }
+      list.innerHTML = '';
+      for (var i = 0; i < 4; i++) addRow(i);
+      paint();
+      function step() {
+        now++;
+        clockEl.textContent = fmt(now);
+        clockEl.classList.remove('is-tick'); void clockEl.offsetWidth; clockEl.classList.add('is-tick');
+        var before = rows.filter(function (r) { return r.st === 'departed'; }).length;
+        paint();
+        var departed = rows.filter(function (r) { return r.st === 'departed'; }).length;
+        if (departed > before) tick('board');
+        if (departed > 1) {   // keep one departed bus on top: the board moves up a row
+          var old = rows.shift();
+          old.el.classList.add('is-gone');
+          old.el.style.setProperty('--slot', -1);
+          setTimeout(function () { if (old.el.parentNode) old.el.parentNode.removeChild(old.el); }, 900);
+          rows.forEach(function (r, k) { r.el.style.setProperty('--slot', k); });
+          var li = addRow(4);
+          void li.offsetWidth;
+          li.style.setProperty('--slot', 3);
+          paint();
+        }
+      }
+      return {
+        start: function () { if (!timer) timer = setInterval(step, 700); },
+        stop: function () { clearInterval(timer); timer = null; },
+        step: step
+      };
+    })();
+
+    stdSec.classList.add('std-prep');   // hide the visuals without a fade, ready to play
+    cards.forEach(function (card) { if (card.getAttribute('data-std') !== 'board') card.classList.add('js-std'); });
+    void stdSec.offsetWidth;
+    stdSec.classList.remove('std-prep');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var card = e.target, isBoard = card.getAttribute('data-std') === 'board';
+        if (e.isIntersecting && e.intersectionRatio >= .45) { if (isBoard || !card._played) play(card); }
+        else if (isBoard && !e.isIntersecting) board.stop();
+      });
+    }, { threshold: [0, .45] });
+    cards.forEach(function (card) { io.observe(card); });
+
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    cards.forEach(function (card) {
+      var dwell, cred = $('.cred', card);
+      card.addEventListener('click', function () { if (card._played) play(card); });
+      if (!finePointer) return;
+      card.addEventListener('pointerenter', function () { dwell = setTimeout(function () { if (card._played) play(card); }, 450); });
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        if (cred) {   // the permit card leans toward the pointer
+          var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          cred.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg');
+          cred.style.setProperty('--rx', (y * -12).toFixed(2) + 'deg');
+        }
+      });
+      card.addEventListener('pointerleave', function () {
+        clearTimeout(dwell);
+        if (cred) { cred.style.setProperty('--ry', '0deg'); cred.style.setProperty('--rx', '0deg'); }
+      });
+    });
+    window.lcsStandards = { play: play, board: board, cards: cards };   // for checking in the console
+  })();
 
   /* ---------- Dates: no trips in the past ---------- */
   var now = new Date();
