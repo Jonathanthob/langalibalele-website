@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="assets/img/hero-depot-wide.jpg" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/img/hero-depot-tall.jpg" media="(max-width: 760px)">
   <!-- Change ?v= whenever styles.css or main.js changes, so browsers fetch the new file -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-29c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30a">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
@@ -1287,6 +1287,65 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=2026-12-29c" defer></script>
+<!-- ============ Dialog: book a call (after hours) ============ -->
+<!-- From 18:00 to 08:00 (South African time) nobody is at the office to answer, so the "Talk to us"
+     button and the phone call button open this instead of dialling. The visitor picks a half-hour slot
+     from 08:00 on the next morning; the booking reaches us by email, like the other forms. main.js
+     fills in the day and the slots. -->
+<dialog class="modal book" id="book-dialog" aria-labelledby="book-title">
+  <form class="modal-body" data-book-form novalidate>
+    <button class="modal-close" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="eyebrow">After hours</p>
+    <h2 id="book-title">Book a call with us</h2>
+    <p class="modal-lede">Our office opens at 08:00. Choose a time and we will call you.</p>
+
+    <div class="book-day">
+      <span class="book-day-icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
+      <span class="book-day-text">
+        <span class="book-day-when" data-book-when>Tomorrow</span>
+        <strong class="book-day-date" data-book-date></strong>
+      </span>
+      <span class="book-day-from">From 08:00</span>
+      <svg class="book-day-mark" aria-hidden="true" focusable="false"><use href="#emblem"/></svg>
+    </div>
+
+    <fieldset class="book-slots">
+      <legend>Choose a time *</legend>
+      <div class="book-slot-groups">
+        <div class="book-slot-group">
+          <p class="book-slot-label" aria-hidden="true">Morning</p>
+          <div class="slot-grid" data-slots="am"></div>
+        </div>
+        <div class="book-slot-group">
+          <p class="book-slot-label" aria-hidden="true">Afternoon</p>
+          <div class="slot-grid" data-slots="pm"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="b-name">Your name *</label>
+        <input id="b-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="b-phone">Cell number *</label>
+        <input id="b-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
+      </div>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" name="consent" required>
+      <span>I agree that Langalibalele Commuter Services may use these details to call me back.</span>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn-navy btn-lg" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book my call</button>
+    </div>
+    <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+  </form>
+</dialog>
+
+<script src="assets/js/main.js?v=2026-12-30a" defer></script>
 </body>
 </html>

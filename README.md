@@ -38,9 +38,12 @@ In "Join LCS", the three roles (bus drivers, mechanics and cleaners) are stops o
 
 The welcome intro plays every time the site is opened or reloaded. The logo builds from its own shapes, then the page opens through a circle centred on the moon. It lasts about 3 seconds, and any click, tap, key press or scroll skips it. Search engines don't get it, and a tab opened in the background holds it until the tab is shown. With reduced motion turned on, the logo simply fades in and out. The markup is the `.welcome` block at the top of `<body>` in `index.html`. A small script in `<head>` decides whether it shows. The styles are under "Welcome intro" in `styles.css`, and `main.js` runs the exit. The lettering comes from `logo-wordmark-light.webp`, cut from `logo-light.png`. A vector (SVG) logo from LCS would make it sharper on high-resolution screens.
 
+After hours, from 18:00 to 08:00 South African time, the "Talk to us" button in the header becomes "Book a call with us" and the phone call button on phones becomes "Book a call". Instead of dialling, they open a form where the visitor picks a half-hour slot from 08:00 to 17:30 on the next day (or the same day, after midnight) and leaves a name and cell number. The booking reaches LCS by email, like the other forms. At 08:00 both buttons go back to calling. The clock is the office's, whatever the visitor's own time zone is. To see the evening version during the day, add `?preview=after-hours` to the address. The opening and closing hours are `OPEN` and `CLOSE` in the "After hours" part of `main.js`; the form is `#book-dialog` in `index.html`. Bookings are requests, not reserved slots: two people can pick the same time, so LCS confirms by calling. A booking service (such as Google Calendar appointment schedules, Calendly or Cal.com) would be needed to hide taken slots.
+
 ## Before launch
 
 - Remove the `noindex` robots tag from `index.html`. It keeps the preview out of search results.
 - Confirm the phone number, email address and physical address with LCS.
+- Confirm the office hours (08:00 to 18:00, every day) and who answers the after-hours call bookings.
 - Get the PUTCO logo file from LCS, with permission to use it.
 - Replace the stock photos with LCS's own photos when they're available.

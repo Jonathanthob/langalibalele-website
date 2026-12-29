@@ -28,6 +28,10 @@
   function lines(pairs) {
     return pairs.filter(function (p) { return p[1]; }).map(function (p) { return p[0] + ': ' + p[1]; }).join('\n');
   }
+  function validPhone(value) {   // a South African number: 0XX XXX XXXX or +27 XX XXX XXXX
+    var d = value.replace(/\D/g, '');
+    return (d.length === 10 && d.charAt(0) === '0') || (d.length === 11 && d.slice(0, 2) === '27');
+  }
 
   /* ---------- Welcome intro ----------
      The script in <head> shows it on every load. Here it leaves when its clock animation
@@ -957,10 +961,6 @@
         notes: qe.notes.value.trim()
       };
     }
-    function validPhone(value) {
-      var d = value.replace(/\D/g, '');
-      return (d.length === 10 && d.charAt(0) === '0') || (d.length === 11 && d.slice(0, 2) === '27');
-    }
     function flag(message, fields, label) {
       fields.forEach(function (el) { el.closest('.qq-field').classList.add('is-invalid'); });
       qSetStatus('error', [message]);
@@ -1054,6 +1054,121 @@
     $$('[data-close-dialog]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });  // click on backdrop
   });
+
+  /* ---------- After hours: book a call ----------
+     From 18:00 to 08:00 on the office clock (South African time, UTC+2 all year, so it is right
+     wherever the visitor is) nobody is there to answer. The "Talk to us" button and the phone call
+     button then stop dialling and open a booking form: the visitor picks a half-hour slot from 08:00
+     on the next morning (or this morning, after midnight) and the booking reaches us by email. At
+     08:00 both buttons go back to calling. Add ?preview=after-hours to the address to see the
+     evening version during the day. */
+  (function () {
+    var dlg = $('#book-dialog'), form = dlg && $('[data-book-form]', dlg), talk = $('.header-phone');
+    if (!form || !talk || typeof dlg.showModal !== 'function') return;
+    var OPEN = 8, CLOSE = 18, SAST = 2 * 3600 * 1000;
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var preview = /[?&]preview=after-hours(&|$)/.test(location.search);
+    var callBtn = $('.call-float');
+    var parts = [
+      { el: talk, use: $('.header-phone-icon use', talk), texts: $$('.header-phone-text > span', talk) },
+      callBtn && { el: callBtn, use: $('use', callBtn), texts: [$('.call-float-label', callBtn)] }
+    ].filter(Boolean);
+    parts.forEach(function (p) {   // remember the office-hours version
+      p.day = { aria: p.el.getAttribute('aria-label'), icon: p.use.getAttribute('href'), texts: p.texts.map(function (t) { return t.textContent; }) };
+    });
+    var after = null, booking = null;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+    // The office clock: shift UTC by two hours and read the UTC fields
+    function officeNow() { return new Date(Date.now() + SAST); }
+    function callDay(now) {   // the day the call happens: today before 08:00, otherwise tomorrow
+      var ahead = now.getUTCHours() < OPEN ? 0 : 1;
+      var d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + ahead));
+      var wd = DAYS[d.getUTCDay()], mo = MONTHS[d.getUTCMonth()];
+      return {
+        when: ahead ? 'Tomorrow' : 'Today',
+        date: wd + ' ' + d.getUTCDate() + ' ' + mo,
+        full: wd + ' ' + d.getUTCDate() + ' ' + mo + ' ' + d.getUTCFullYear(),
+        short: wd.slice(0, 3) + ' ' + d.getUTCDate() + ' ' + mo.slice(0, 3)
+      };
+    }
+    function update() {
+      var now = officeNow(), h = now.getUTCHours();
+      var isAfter = preview || h >= CLOSE || h < OPEN;
+      var day = callDay(now);
+      document.documentElement.classList.toggle('after-hours', isAfter);
+      parts.forEach(function (p) {
+        var t = p.el === talk ? ['Book a call with us', day.when + ' from 08:00'] : ['Book a call'];
+        p.texts.forEach(function (el, i) { el.textContent = isAfter ? t[i] : p.day.texts[i]; });
+        p.use.setAttribute('href', isAfter ? '#i-calendar' : p.day.icon);
+        p.el.setAttribute('aria-label', isAfter ? 'Book a call with us: choose a time ' + day.when.toLowerCase() + ' from 08:00' : p.day.aria);
+        if (isAfter) p.el.setAttribute('aria-haspopup', 'dialog'); else p.el.removeAttribute('aria-haspopup');
+      });
+      if (after !== null && after !== isAfter) track('after_hours_switch', { after_hours: isAfter });
+      after = isAfter;
+    }
+
+    // Half-hour slots from opening to closing, in two groups
+    var am = $('[data-slots="am"]', form), pm = $('[data-slots="pm"]', form);
+    for (var m = OPEN * 60; m < CLOSE * 60; m += 30) {
+      var t = pad(Math.floor(m / 60)) + ':' + pad(m % 60), slot = document.createElement('label');
+      slot.className = 'slot';
+      slot.innerHTML = '<input type="radio" name="slot" value="' + t + '" required><span>' + t + '</span>';
+      (m < 12 * 60 ? am : pm).appendChild(slot);
+    }
+
+    function open(e) {
+      if (!after) return;   // office hours: the button dials as usual
+      e.preventDefault();
+      booking = callDay(officeNow());   // fixed while the form is open
+      $('[data-book-when]', form).textContent = booking.when;
+      $('[data-book-date]', form).textContent = booking.date;
+      setStatus(form, '', '');
+      dlg.showModal();
+      track('call_booking_open', { from: e.currentTarget === talk ? 'header' : 'call button' });
+    }
+    parts.forEach(function (p) { p.el.addEventListener('click', open); });
+
+    form.addEventListener('change', function () {   // fixing a field clears the warning
+      if (form.classList.contains('was-validated') && form.checkValidity()) setStatus(form, '', '');
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements, chosen = $('input[name=slot]:checked', form);
+      var name = f.name.value.trim(), phone = f.phone.value.trim();
+      f.phone.setCustomValidity(phone && !validPhone(phone) ? 'Please check your cell number' : '');
+      form.classList.add('was-validated');
+      var add = [!name && 'your name', !phone && 'your cell number'].filter(Boolean).join(' and ');
+      var msg = !chosen ? 'Please choose a time' + (add ? ' and add ' + add : '') + '.'
+        : add ? 'Please add ' + add + '.'
+        : !validPhone(phone) ? 'Please check your cell number, for example 082 123 4567.'
+        : !f.consent.checked ? 'Please tick the box so we may use your details to call you.' : '';
+      if (msg) {
+        setStatus(form, msg, 'error');
+        var first = $(':invalid:not(fieldset)', form);
+        if (first) first.focus();
+        track('call_booking_error', { reason: msg });
+        return;
+      }
+      var day = booking || callDay(officeNow()), slotTime = chosen.value;
+      var bookSubject = 'Call booking: ' + day.short + ' at ' + slotTime + ', ' + name;
+      var bookBody = 'Hello Langalibalele Commuter Services,\n\nPlease call me back at this time.\n\n' + lines([
+        ['Day', day.full],
+        ['Time', slotTime],
+        ['Name', name],
+        ['Cell number', phone]
+      ]) + '\n\n(Booked after hours on the website)';
+      window.location.href = mailUrl(bookSubject, bookBody);
+      setStatus(form, 'Your email app should now open with your booking. Press send and we will call you ' + day.when.toLowerCase() + ', ' + day.date + ', at ' + slotTime + '.', 'success');
+      track('call_booking', { slot: slotTime });
+    });
+
+    update();
+    setInterval(update, 30000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') update(); });
+    window.lcsHours = { update: update, isAfterHours: function () { return after; } };   // for checking in the console
+  })();
 
   /* ---------- Compliance pack request ---------- */
   var docsForm = $('[data-docs-form]');
