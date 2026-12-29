@@ -206,31 +206,34 @@
   } else {
     dotFans.forEach(function (f) { f.classList.add('is-live'); });
   }
-  // With a mouse, the dots near the pointer swell, like a light passing over them
-  var pathsSection = $('.paths');
-  if (dotFans.length && pathsSection && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var fanDots = dotFans.map(function (svg) {
-      return {
-        svg: svg, w: svg.viewBox.baseVal.width,
-        dots: $$('circle', svg).map(function (c) { return { el: c, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), s: 1 }; })
-      };
-    });
+  // With a mouse, the dots near the pointer swell, like a light passing over them. Each section
+  // swells only its own corner fans (not the small fan inside the permit card in Our standards).
+  if (dotFans.length && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var DOT_REACH = 150;
-    var swellDots = function (px, py) {
-      fanDots.forEach(function (f) {
-        var r = f.svg.getBoundingClientRect();
-        if (!r.width) return;
-        var k = r.width / f.w;
-        f.dots.forEach(function (d) {
-          var dx = r.left + d.x * k - px, dy = r.top + d.y * k - py;
-          var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / DOT_REACH);
-          var s = 1 + near * near * 0.9;
-          if (Math.abs(s - d.s) > 0.01) { d.s = s; d.el.style.scale = s.toFixed(3); }
-        });
+    $$('.paths, .standards').forEach(function (section) {
+      var fanDots = dotFans.filter(function (svg) { return svg.parentNode === section; }).map(function (svg) {
+        return {
+          svg: svg, w: svg.viewBox.baseVal.width,
+          dots: $$('circle', svg).map(function (c) { return { el: c, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), s: 1 }; })
+        };
       });
-    };
-    pathsSection.addEventListener('pointermove', function (e) { swellDots(e.clientX, e.clientY); });
-    pathsSection.addEventListener('pointerleave', function () { swellDots(-9999, -9999); });
+      if (!fanDots.length) return;
+      var swellDots = function (px, py) {
+        fanDots.forEach(function (f) {
+          var r = f.svg.getBoundingClientRect();
+          if (!r.width) return;
+          var k = r.width / f.w;
+          f.dots.forEach(function (d) {
+            var dx = r.left + d.x * k - px, dy = r.top + d.y * k - py;
+            var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / DOT_REACH);
+            var s = 1 + near * near * 0.9;
+            if (Math.abs(s - d.s) > 0.01) { d.s = s; d.el.style.scale = s.toFixed(3); }
+          });
+        });
+      };
+      section.addEventListener('pointermove', function (e) { swellDots(e.clientX, e.clientY); });
+      section.addEventListener('pointerleave', function () { swellDots(-9999, -9999); });
+    });
   }
 
   /* ---------- Quote form backdrop ----------
@@ -721,7 +724,7 @@
      across roles (an ID counts for every role); each one punches a hole in the stub. */
   var jobsSec = $('[data-jobs]');
   if (jobsSec) (function () {
-    var DOCS = { driver: ['id', 'licence', 'cv'], conductor: ['id', 'licence', 'cv'], mechanic: ['id', 'trade', 'cv'], cleaner: ['id', 'cv'] };
+    var DOCS = { driver: ['id', 'licence', 'cv'], mechanic: ['id', 'trade', 'cv'], cleaner: ['id', 'cv'] };
     var route = $('[data-jobs-route]', jobsSec), btns = $$('.stop-btn', jobsSec);
     var line = $('.route-line', jobsSec), done = $('.route-done', jobsSec), puck = $('.route-puck', jobsSec);
     var wrap = $('[data-pass-wrap]', jobsSec), pass = $('.pass', jobsSec), apply = $('[data-pass-apply]', jobsSec);

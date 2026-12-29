@@ -1631,8 +1631,13 @@ html.menu-open { overflow: hidden; }
 .std-pattern {
   position: absolute; left: 0; right: 0; top: 0; height: min(100%, 1000px); overflow: hidden; pointer-events: none;
   color: rgba(31, 56, 100, .075);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .75) 45%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .75) 45%, transparent 100%);
+  /* fades out lower down, and opens around the logo dots in the top-right corner */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .75) 45%, transparent 100%),
+    radial-gradient(circle at 100% 0, transparent calc(var(--fan-top) * .8), #000 calc(var(--fan-top) * 1.45));
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .75) 45%, transparent 100%),
+    radial-gradient(circle at 100% 0, transparent calc(var(--fan-top) * .8), #000 calc(var(--fan-top) * 1.45));
+  mask-composite: intersect;
 }
 .std-pattern-svg {
   position: absolute; left: -88px; top: -88px; width: calc(100% + 176px); height: calc(100% + 176px); max-width: none;   /* one tile of overhang each side, so the drift loops without a seam */
@@ -1641,6 +1646,18 @@ html.menu-open { overflow: hidden; }
 .std-pattern.is-live .std-pattern-svg { animation-play-state: running; }
 .standards > .container { position: relative; z-index: 1; }
 @keyframes stdDrift { to { transform: translate(88px, 88px); } }
+
+/* Logo dots: the halftone fans from the emblem, as in the photo section (same motion: they pop in
+   from the moon outward, a gold glint ripples through them, and with a mouse they swell near the
+   pointer). The top fan is sized to stay in the open space above the intro text. */
+.standards { --fan-top: clamp(150px, 15vw, 290px); }
+.standards > .dot-fan--top { top: -24px; right: -8px; height: var(--fan-top); }
+.standards > .dot-fan--bottom { bottom: -36px; left: -18px; height: clamp(230px, 24vw, 360px); }
+@media (max-width: 760px) {
+  .standards { --fan-top: 120px; }
+  .standards > .dot-fan--top { top: -8px; right: -10px; }
+  .standards > .dot-fan--bottom { bottom: -28px; left: -14px; height: 190px; }
+}
 
 /* The bar: one box per standard, ticked as its card finishes, and the way to a quote */
 .std-bar {
@@ -1731,10 +1748,10 @@ html.menu-open { overflow: hidden; }
 .docs-foot .icon { width: 16px; height: 16px; color: var(--gold); }
 
 /* ---------- Join LCS: a route of roles and an application pass ----------
-   The four roles are stops on a route. The emblem rides to the chosen stop and the route
+   The three roles are stops on a route. The emblem rides to the chosen stop and the route
    behind it turns gold (main.js measures the stops). The pass on the right is "printed"
    for that role: it slides back into its slot and comes out again with the new details.
-   Ticking a document punches a hole in the stub, the way a conductor clips a ticket;
+   Ticking a document punches a hole in the stub, like a clipped bus ticket;
    with every hole punched the pass reads "Ready to apply" and its button turns gold.
    Without JavaScript each stop shows its own description and Apply link. */
 .careers { background: var(--ivory); overflow: hidden; overflow: clip; }
