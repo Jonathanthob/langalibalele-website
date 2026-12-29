@@ -1910,18 +1910,73 @@ html.menu-open { overflow: hidden; }
   .pass-fields div:last-child { display: none; }   /* "Apply: By email" is said by the button */
 }
 
-/* ---------- Commuters ---------- */
-.commuters { background: var(--paper); }
-.commuter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.commuter-card {
-  display: flex; flex-direction: column; align-items: flex-start;
-  padding: 32px; border-radius: var(--radius);
-  background: var(--white); border: 1px solid var(--line);
+/* ---------- Commuters: Ride with us ----------
+   The heading on the left, the three things commuters come for on the right, as full-width rows.
+   Behind them, thin line shapes from the logo (orbit rings, the crescent moon, its dots) sit at
+   the section's edges and turn slowly while it is on screen (main.js adds .is-live). */
+.commuters { position: relative; background: var(--paper); overflow: hidden; overflow: clip; }
+.ride { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.ride-head .section-lede { max-width: 40ch; }
+
+/* Background shapes */
+.ride-shape { position: absolute; z-index: 0; height: auto; max-width: none; overflow: visible; pointer-events: none; animation: rsFloat 16s ease-in-out infinite alternate; }
+.ride-shape--a { width: 560px; left: calc(max(0px, (100% - var(--container) - var(--gutter) * 2) / 2) - 130px); bottom: -170px; }   /* anchored to the bottom edge and the content column: the moon sits in the open space under the intro */
+.ride-shape--b { width: clamp(260px, 26vw, 380px); right: clamp(-180px, -10vw, -100px); top: clamp(-180px, -10vw, -90px); animation-delay: -8s; }
+.rs-ring { fill: none; stroke: rgba(31, 56, 100, .15); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rs-arc { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 14 86; opacity: .75; }
+.rs-arc--short { stroke-dasharray: 9 91; }
+.rs-dot { fill: rgba(31, 56, 100, .34); }
+.rs-dot--gold { fill: var(--gold); }
+.rs-moon {
+  fill: none; stroke: var(--gold); stroke-width: 1.25; opacity: .6; vector-effect: non-scaling-stroke;
+  transform-box: fill-box; transform-origin: center; animation: rsRock 18s ease-in-out infinite alternate;
 }
-.commuter-card > .icon { width: 30px; height: 30px; color: var(--gold-ink); stroke-width: 1.4; }
-.commuter-card h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin-top: 22px; letter-spacing: -.015em; }
-.commuter-card p { font-size: .95rem; color: var(--muted); margin-top: 10px; margin-bottom: 24px; }
-.commuter-card .text-link { margin-top: auto; }
+.rs-spin { transform-box: view-box; transform-origin: 50% 50%; animation: rsSpin 90s linear infinite; }
+.rs-spin--slow { animation-duration: 120s; }
+.rs-spin--rev { animation-duration: 150s; animation-direction: reverse; }
+.rs-spin--fast { animation-duration: 64s; }
+.js .commuters:not(.is-live) .ride-shape,
+.js .commuters:not(.is-live) .ride-shape * { animation-play-state: paused; }
+@keyframes rsSpin { to { transform: rotate(360deg); } }
+@keyframes rsFloat { from { transform: translate3d(0, -8px, 0); } to { transform: translate3d(0, 8px, 0); } }
+@keyframes rsRock { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+/* The three rows */
+.ride-list { border-top: 1px solid var(--line); }
+.ride-list > li { border-bottom: 1px solid var(--line); }
+.ride-row {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  padding: 28px 4px; color: var(--ink);
+}
+.ride-no { align-self: start; padding-top: 6px; font-size: .74rem; font-weight: 800; letter-spacing: .14em; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+.ride-copy h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.2rem, 1.7vw, 1.45rem); letter-spacing: -.015em; line-height: 1.2; transition: color .3s; }
+.ride-desc { display: block; max-width: 48ch; margin-top: 8px; font-size: .96rem; line-height: 1.55; color: var(--muted); }
+.ride-action { display: inline-block; margin-top: 12px; font-size: .86rem; font-weight: 700; color: var(--navy); border-bottom: 1px solid rgba(31, 56, 100, .25); transition: border-color .3s; }
+.ride-go {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--navy); background: var(--paper);
+  transition: background-color .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease);
+}
+.ride-go .icon { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.ride-row:hover h3, .ride-row:focus-visible h3 { color: var(--navy); }
+.ride-row:hover .ride-action, .ride-row:focus-visible .ride-action { border-color: var(--navy); }
+.ride-row:hover .ride-go, .ride-row:focus-visible .ride-go { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.ride-row:hover .ride-go .icon, .ride-row:focus-visible .ride-go .icon { transform: translateX(3px); }
+.ride-row[target="_blank"]:hover .ride-go .icon, .ride-row[target="_blank"]:focus-visible .ride-go .icon { transform: translate(2px, -2px); }
+.ride-row:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 12px; }
+
+@media (max-width: 980px) {
+  .ride { grid-template-columns: 1fr; gap: 40px; }
+  .ride-head .section-lede { max-width: 56ch; }
+  /* no open column when stacked: the shapes tuck into the corners as arcs */
+  .ride-shape--a { width: 340px; left: -170px; bottom: -170px; }
+  .ride-shape--a .rs-moon { display: none; }
+  .ride-shape--b { width: 220px; right: -110px; top: -110px; }
+}
+@media (max-width: 560px) {
+  .ride-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; padding: 24px 0; }
+  .ride-go { width: 40px; height: 40px; }
+}
 
 /* ---------- CTA band ---------- */
 .cta-band { position: relative; overflow: hidden; background: var(--navy-900); color: var(--white); padding-block: clamp(72px, 8vw, 112px); }
@@ -2093,7 +2148,6 @@ html.menu-open { overflow: hidden; }
   .section-head--split { grid-template-columns: 1fr; gap: 0; }
   .section-head--split .section-lede { margin-top: 20px; }
   .process-head, .partners-grid, .careers-grid { grid-template-columns: 1fr; }
-  .commuter-grid { grid-template-columns: 1fr; }
   .hero-caption { display: none; }
 }
 
@@ -2337,5 +2391,6 @@ html.welcome-wait .welcome, html.welcome-wait .welcome *, html.welcome-wait .wel
   .frame-shine { display: none !important; }
   .dot-fan, .dot-fan circle { animation: none !important; }
   .hire-marquee-track, .hire-emblem { animation: none !important; }
+  .ride-shape, .ride-shape * { animation: none !important; }
   .film-stage, .film-stage *, .film-stage *::before, .film-stage *::after { transition: none !important; }   /* the film's frames are set by the timeline */
 }

@@ -712,6 +712,15 @@
     if (t) a.href = mailUrl(t[0], t[1]);
   });
 
+  /* ---------- Ride with us ----------
+     The line shapes behind the section turn only while it is on screen. */
+  var ride = $('[data-ride]');
+  if (ride) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { ride.classList.toggle('is-live', entries[0].isIntersecting); }, { rootMargin: '80px 0px' }).observe(ride);
+    } else ride.classList.add('is-live');
+  }
+
   /* ---------- Careers: mailto with a short template ---------- */
   function applyUrl(role) {
     return mailUrl('Job application: ' + role,

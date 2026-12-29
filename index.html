@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="assets/img/hero-depot-wide.jpg" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/img/hero-depot-tall.jpg" media="(max-width: 760px)">
   <!-- Change ?v= whenever styles.css or main.js changes, so browsers fetch the new file -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30c">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
@@ -1061,36 +1061,65 @@
   </section>
 
   <!-- ============ Commuters ============ -->
-  <section class="section commuters" id="commuters" aria-labelledby="commuters-title">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <p class="eyebrow reveal">Ride with us</p>
-          <h2 id="commuters-title" class="section-title reveal">Riding with us on a PUTCO route?</h2>
-        </div>
+  <!-- Background: thin line shapes from the logo (orbit rings, the crescent moon and its dots) at the
+       edges of the section, turning slowly while it is on screen (main.js); still with reduced motion. -->
+  <section class="section commuters" id="commuters" aria-labelledby="commuters-title" data-ride>
+    <svg class="ride-shape ride-shape--a" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <circle class="rs-ring" cx="300" cy="300" r="212"/>
+      <circle class="rs-ring" cx="300" cy="300" r="134"/>
+      <g class="rs-spin rs-spin--slow"><circle class="rs-arc" cx="300" cy="300" r="212" pathLength="100"/><circle class="rs-dot rs-dot--gold" cx="300" cy="88" r="5"/></g>
+      <g class="rs-spin rs-spin--rev"><circle class="rs-dot" cx="512" cy="300" r="4"/><circle class="rs-dot" cx="88" cy="300" r="2.5"/></g>
+      <g class="rs-spin rs-spin--fast"><circle class="rs-dot" cx="300" cy="434" r="3.5"/></g>
+      <path class="rs-moon" d="M318 236a66 66 0 1 0 0 128a54 54 0 1 1 0-128z"/>
+    </svg>
+    <svg class="ride-shape ride-shape--b" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <circle class="rs-ring" cx="200" cy="200" r="190"/>
+      <circle class="rs-ring" cx="200" cy="200" r="120"/>
+      <g class="rs-spin rs-spin--rev"><circle class="rs-arc rs-arc--short" cx="200" cy="200" r="190" pathLength="100"/></g>
+      <g class="rs-spin rs-spin--slow"><circle class="rs-dot rs-dot--gold" cx="320" cy="200" r="4"/><circle class="rs-dot" cx="80" cy="200" r="2.5"/></g>
+    </svg>
+    <div class="container ride">
+      <div class="ride-head">
+        <p class="eyebrow reveal">Ride with us</p>
+        <h2 id="commuters-title" class="section-title reveal">Riding with us on a PUTCO route?</h2>
         <p class="section-lede reveal">We operate commuter routes on behalf of PUTCO. For fares, tickets and timetables, PUTCO is your first stop. For anything about your trip on one of our buses, talk to us.</p>
       </div>
 
-      <div class="commuter-grid">
-        <article class="commuter-card reveal">
-          <svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>
-          <h3>Fares, tickets &amp; timetables</h3>
-          <p>PUTCO manages fares, tickets and timetables for the routes we run.</p>
-          <a class="text-link" href="https://www.putco.co.za/" target="_blank" rel="noopener">Visit PUTCO <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-        </article>
-        <article class="commuter-card reveal" style="--d:.08s">
-          <svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>
-          <h3>Compliments &amp; complaints</h3>
-          <p>Tell us how your trip went. Quote the fleet number on the front of the bus, for example 1012, so we can follow up with the right crew.</p>
-          <a class="text-link" href="mailto:info@langalibalele.co.za" data-mail="feedback">Send feedback <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="commuter-card reveal" style="--d:.16s">
-          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <h3>Lost property</h3>
-          <p>Left something on one of our buses? Send the date, route and fleet number and we will check with the depot.</p>
-          <a class="text-link" href="mailto:info@langalibalele.co.za" data-mail="lost">Report lost property <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-      </div>
+      <ul class="ride-list" role="list">
+        <li class="reveal">
+          <a class="ride-row" href="https://www.putco.co.za/" target="_blank" rel="noopener">
+            <span class="ride-no" aria-hidden="true">01</span>
+            <div class="ride-copy">
+              <h3>Fares, tickets &amp; timetables</h3>
+              <span class="ride-desc">PUTCO manages fares, tickets and timetables for the routes we run.</span>
+              <span class="ride-action">Visit PUTCO <span class="sr-only">(opens in a new tab)</span></span>
+            </div>
+            <span class="ride-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.08s">
+          <a class="ride-row" href="mailto:info@langalibalele.co.za" data-mail="feedback">
+            <span class="ride-no" aria-hidden="true">02</span>
+            <div class="ride-copy">
+              <h3>Compliments &amp; complaints</h3>
+              <span class="ride-desc">Tell us how your trip went. Quote the fleet number from the front of the bus so we can follow up with the right crew.</span>
+              <span class="ride-action">Send feedback</span>
+            </div>
+            <span class="ride-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.16s">
+          <a class="ride-row" href="mailto:info@langalibalele.co.za" data-mail="lost">
+            <span class="ride-no" aria-hidden="true">03</span>
+            <div class="ride-copy">
+              <h3>Lost property</h3>
+              <span class="ride-desc">Left something on one of our buses? Send the date, route and fleet number and we will check with the depot.</span>
+              <span class="ride-action">Report lost property</span>
+            </div>
+            <span class="ride-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -1346,6 +1375,6 @@
   </form>
 </dialog>
 
-<script src="assets/js/main.js?v=2026-12-30a" defer></script>
+<script src="assets/js/main.js?v=2026-12-30c" defer></script>
 </body>
 </html>
