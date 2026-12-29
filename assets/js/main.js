@@ -533,13 +533,14 @@
   /* ---------- Our standards: four live cards ----------
      Each card plays once when most of it is on screen, by adding s1, s2… in turn (the CSS
      draws each step), then ticks its box in the bar. Resting the mouse on a card, or tapping
-     it, plays it again. The departures board keeps time while it is on screen. With reduced
-     motion nothing moves: every card stays in its finished state. */
+     it, plays it again. The departures board keeps time while it is on screen, and so does
+     the emblem pattern behind the section. With reduced motion nothing moves: every card
+     stays in its finished state and the pattern stands still. */
   var stdSec = $('[data-standards]');
   if (stdSec && !reduceMotion && 'IntersectionObserver' in window) (function () {
     var cards = $$('[data-std]', stdSec), bar = $('.std-bar', stdSec);
     var CHECK = '<svg class="icon"><use href="#i-check"/></svg>';
-    var STEPS = { cred: [0, 950, 1750, 2600], report: [0, 450, 1900, 2800, 3800], bio: [0, 1450, 2050] };
+    var STEPS = { cred: [0, 950, 1750, 2600], report: [0, 450, 1900, 2800, 3800], bio: [0, 800, 1450, 2750] };   // bio: terminals, CRM clock-in, fingerprint scan, depot staff listed
     var defects = ['Passenger window latch loose', 'Interior light flickering', 'Wiper blade worn', 'Mirror bracket loose'], di = 0;
     var finished = {};
     bar.classList.add('js-std');
@@ -642,6 +643,11 @@
         step: step
       };
     })();
+
+    var pattern = $('.std-pattern', stdSec);
+    if (pattern) new IntersectionObserver(function (entries) {
+      pattern.classList.toggle('is-live', entries[0].isIntersecting);
+    }).observe(stdSec);
 
     stdSec.classList.add('std-prep');   // hide the visuals without a fade, ready to play
     cards.forEach(function (card) { if (card.getAttribute('data-std') !== 'board') card.classList.add('js-std'); });

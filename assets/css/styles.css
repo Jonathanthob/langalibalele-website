@@ -1572,44 +1572,75 @@ html.menu-open { overflow: hidden; }
 .std.js-std:not(.s4) .report-track li:nth-child(2) i,
 .std.js-std:not(.s5) .report-track li:nth-child(3) i { background: var(--white); color: transparent; box-shadow: inset 0 0 0 1.5px rgba(15, 27, 48, .2); }
 
-/* 04 Clock-in: the fingerprint draws under a scan line, then the crew list fills */
-.bio { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; padding: 30px 30px 30px 26px; }
+/* 04 Attendance: drivers clock in on the CRM, depot staff on the fingerprint scanner, and both
+   land in one on-duty list tagged with how each person clocked in */
+.bio { grid-template-columns: none; align-content: center; gap: 16px; padding: 30px 30px 30px 26px; }
 .bio-emblem { position: absolute; right: -36px; bottom: -64px; width: 250px; height: 290px; color: rgba(255, 255, 255, .04); pointer-events: none; }
-.bio-pad {
-  position: relative; display: grid; place-items: center; width: 124px; aspect-ratio: 124 / 148; border-radius: 24px; overflow: hidden;
+.bio-terms { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; }
+.bio-crm, .bio-pad {
+  position: relative; border-radius: 18px; overflow: hidden;
   background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); box-shadow: inset 0 0 0 1px var(--line-dark);
+  transition: opacity .6s var(--ease), transform .7s var(--ease);
 }
-.bio-print { width: 74%; overflow: visible; }
+.bio-term-label { display: flex; align-items: center; gap: 6px; font-size: .6rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5); white-space: nowrap; }
+.bio-term-label svg { width: 11px; height: 13px; color: var(--gold); }
+.bio-crm { display: grid; align-content: space-between; gap: 10px; padding: 12px 12px 12px; min-width: 0; }
+.bio-crm-who { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: .86rem; font-weight: 700; line-height: 1.2; }
+.bio-crm-who small { display: block; font-size: .72rem; font-weight: 500; color: rgba(255, 255, 255, .55); }
+.bio-crm-btn { position: relative; display: grid; height: 32px; border-radius: 999px; overflow: hidden; font-size: .8rem; }
+.bio-crm-btn b { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.bio-crm-in { box-shadow: inset 0 0 0 1.5px rgba(201, 168, 76, .7); border-radius: inherit; color: var(--gold-200); }
+.bio-crm-done { background: var(--gold); color: var(--navy-950); border-radius: inherit; }
+.bio-crm-done .icon { width: 13px; height: 13px; stroke-width: 3; }
+.bio-pad { display: grid; justify-items: center; align-content: space-between; gap: 6px; padding: 12px 10px 14px; }
+.bio-print { width: 70px; overflow: visible; }
 .bio-ridges path {
   fill: none; stroke: var(--gold); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0;
   transition: stroke-dashoffset 1s var(--ease), stroke .6s var(--ease); transition-delay: calc(var(--i) * 40ms), 0s;
 }
-.bio-scan { position: absolute; left: 12%; right: 12%; top: 14%; height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(90deg, rgba(201, 168, 76, 0), var(--gold), rgba(201, 168, 76, 0)); }
-.std.s1:not(.s2) .bio-scan { animation: bioScan 1.3s ease-in-out both; }
-.bio-side { position: relative; display: grid; gap: 14px; min-width: 0; }
-.bio-ok {
-  justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 6px; border-radius: 999px;
-  background: rgba(201, 168, 76, .14); color: var(--gold-200); font-size: .82rem; font-weight: 700;
-  transition: opacity .5s var(--ease), transform .6s var(--ease);
-}
-.bio-ok .icon { width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: var(--gold); color: var(--navy-950); stroke-width: 3; }
+.bio-scan { position: absolute; left: 14%; right: 14%; top: 30%; height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(90deg, rgba(201, 168, 76, 0), var(--gold), rgba(201, 168, 76, 0)); }
+.std.s3:not(.s4) .bio-scan { animation: bioScan 1.2s ease-in-out both; }
+.bio-side { position: relative; min-width: 0; }
 .bio-roster { border-top: 1px solid var(--line-dark); }
 .bio-roster li {
-  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 2px;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 9px 2px;
   border-bottom: 1px solid var(--line-dark);
   transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * .16s);
 }
-.bio-av { display: grid; place-items: end center; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--navy-700); color: rgba(244, 239, 228, .75); }
+.bio-av { flex: none; display: grid; place-items: end center; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--navy-700); color: rgba(244, 239, 228, .75); }
 .bio-av .icon { width: 24px; height: 24px; stroke-width: 1.5; margin-bottom: -3px; }
-.bio-new .bio-av { background: var(--gold); color: var(--navy-950); }
-.bio-who { font-size: .9rem; font-weight: 700; line-height: 1.2; }
+.bio-who { font-size: .9rem; font-weight: 700; line-height: 1.2; min-width: 0; }
 .bio-who small { display: block; font-size: .74rem; font-weight: 500; color: rgba(255, 255, 255, .55); }
+.bio-tag { padding: 4px 8px; border-radius: 999px; font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-200); background: rgba(201, 168, 76, .14); }
 .bio-roster b { font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .85); }
-.std.js-std:not(.s1) .bio-ridges path { stroke-dashoffset: 1; transition: none; }
-.std.js-std.s1:not(.s2) .bio-ridges path { stroke: rgba(244, 239, 228, .55); }
-.std.js-std:not(.s2) .bio-ok { opacity: 0; transform: translateY(8px); }
-.std.js-std:not(.s3) .bio-roster li { opacity: 0; transform: translateX(14px); transition-delay: 0s; }
-@keyframes bioScan { 0% { top: 14%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { top: 84%; opacity: 0; } }
+/* steps: 1 the terminals, 2 the driver taps Clock in, 3 the fingerprint scan, 4 depot staff on the list */
+.std.js-std:not(.s1) .bio-crm, .std.js-std:not(.s1) .bio-pad { opacity: 0; transform: translateY(12px); }
+.std.js-std .bio-pad { transition-delay: .12s; }
+.std.s1:not(.s2) .bio-crm-in { animation: bioPress .5s .35s var(--ease) both; }
+.std.js-std:not(.s2) .bio-crm-done { opacity: 0; transform: translateY(100%); }
+.std.js-std.s2 .bio-crm-in { opacity: 0; transform: translateY(-100%); }
+.std.js-std:not(.s3) .bio-ridges path { stroke-dashoffset: 1; transition: none; }
+.std.js-std.s3:not(.s4) .bio-ridges path { stroke: rgba(244, 239, 228, .55); }
+.std.js-std:not(.s2) .bio-roster li:nth-child(1),
+.std.js-std:not(.s4) .bio-roster li:nth-child(n + 2) { opacity: 0; transform: translateX(14px); transition-delay: 0s; }
+@keyframes bioPress { 50% { transform: scale(.94); background: rgba(201, 168, 76, .2); } }
+@keyframes bioScan { 0% { top: 30%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { top: 80%; opacity: 0; } }
+
+/* The moving background: the emblem on a diagonal grid, drifting one tile at a time, behind the
+   heading and the tops of the cards (it fades out lower down) */
+.std-pattern {
+  position: absolute; left: 0; right: 0; top: 0; height: min(100%, 1000px); overflow: hidden; pointer-events: none;
+  color: rgba(31, 56, 100, .075);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .75) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .75) 45%, transparent 100%);
+}
+.std-pattern-svg {
+  position: absolute; left: -88px; top: -88px; width: calc(100% + 176px); height: calc(100% + 176px); max-width: none;   /* one tile of overhang each side, so the drift loops without a seam */
+  animation: stdDrift 32s linear infinite; animation-play-state: paused; will-change: transform;
+}
+.std-pattern.is-live .std-pattern-svg { animation-play-state: running; }
+.standards > .container { position: relative; z-index: 1; }
+@keyframes stdDrift { to { transform: translate(88px, 88px); } }
 
 /* The bar: one box per standard, ticked as its card finishes, and the way to a quote */
 .std-bar {
@@ -1651,21 +1682,19 @@ html.menu-open { overflow: hidden; }
   .std-visual { min-height: 250px; }
   .std--wide .std-visual { min-height: 0; }
   .cred-scene { padding: 18px 26px 40px; }
-  .bio { padding: 4px 24px 28px; gap: 18px; }
-  .bio-pad { width: 100px; }
+  .bio { padding: 4px 24px 28px; }
   .std-bar { grid-template-columns: auto minmax(0, 1fr); border-radius: 24px; padding: 14px; }
   .std-bar .hire-pill { grid-column: 1 / -1; grid-row: 3; justify-content: space-between; }   /* seal and title, boxes, then the button */
   .std-checks { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 400px) {
-  .bio { grid-template-columns: 1fr; justify-items: center; }
+  .bio-terms { grid-template-columns: minmax(0, 1fr) 100px; gap: 10px; }
+  .bio-roster li { grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 8px; }
   .board-row em .icon { display: none; }   /* room for the route on the smallest phones */
   .cred { min-width: 0; padding: 14px 14px 12px; }
   .cred-photo { width: 44px; height: 52px; }
   .cred-mid { gap: 12px; }
   .cred-field b { font-size: .82rem; white-space: normal; }
-  .bio-side { width: 100%; }
-  .bio-ok { justify-self: center; }
   .std-checks { grid-template-columns: 1fr; }
 }
 
