@@ -3,6 +3,22 @@
    Brand: navy #1F3864, gold #C9A84C
    ========================================================= */
 
+/* ---------- Font ----------
+   Archivo (variable: widths 62% to 125%, weights 100 to 900), hosted with the site instead of loaded
+   from Google Fonts: no extra servers to connect to before text appears, and visitors' details are not
+   passed to Google. The Latin file is preloaded in index.html; the extended Latin file only downloads
+   if a page shows a character from it. Licence: assets/fonts/OFL.txt (SIL Open Font License). */
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --navy: #1F3864;
   --navy-950: #070F20;
@@ -137,7 +153,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
   color: var(--gold-ink);
 }
-.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .8; }
 .eyebrow-light { color: var(--gold); }
 
 .section-title {
@@ -194,7 +209,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .link-btn:hover { color: var(--gold-ink); }
 
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201, 168, 76, .25); flex: none; }
 
 /* =========================================================
    Header
@@ -437,14 +451,6 @@ html.menu-open { overflow: hidden; }
   .hero-actions { margin-top: 28px; }
 }
 
-.hero-caption {
-  position: absolute; right: var(--gutter); bottom: 112px;
-  display: inline-flex; align-items: center; gap: 12px;
-  font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: rgba(255, 255, 255, .85);
-  padding: 9px 16px 9px 14px; border-radius: 999px;
-  background: rgba(7, 15, 32, .45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--line-dark);
-}
 
 .js .hero-anim { opacity: 0; transform: translateY(22px); animation: rise 1s var(--ease) forwards; animation-delay: var(--d, 0s); }
 
@@ -468,11 +474,6 @@ html.menu-open { overflow: hidden; }
     linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
 }
 .qq-orb { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform; }
-.qq-orb--gold {
-  width: 480px; height: 480px; left: -150px; bottom: -40px;
-  background: radial-gradient(closest-side, rgba(201, 168, 76, .62), rgba(201, 168, 76, .2) 55%, rgba(201, 168, 76, 0));
-  animation: orbDrift 18s ease-in-out infinite alternate;
-}
 .qq-orb--blue {
   width: 540px; height: 540px; right: -170px; top: 120px;
   background: radial-gradient(closest-side, rgba(86, 130, 216, .55), rgba(86, 130, 216, .18) 55%, rgba(86, 130, 216, 0));
@@ -2127,6 +2128,18 @@ html.menu-open { overflow: hidden; }
 .book .field-grid { margin-top: 20px; }
 .book .consent { margin-top: 18px; }
 .book .form-actions { margin-top: 20px; }
+/* Two booking buttons (WhatsApp, email), like the quote form: a tick on the one used, a gold pulse on the other */
+.book .form-actions .btn { padding-inline: 20px; }
+.book-send { position: relative; }
+.book-send::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; }
+.book-send.is-next::after { animation: qqNext 1.6s var(--ease) 3; }
+.btn-outline.book-send.is-next { border-color: var(--gold); }
+.send-done {
+  display: none; place-items: center; width: 22px; height: 22px; margin-left: 2px; border-radius: 50%;
+  background: #2E9E62; color: var(--white); animation: qqDone .45s var(--ease) both;
+}
+.send-done .icon { width: 13px; height: 13px; stroke-width: 2.6; }
+.book-send.is-sent .send-done { display: inline-grid; }
 @media (max-width: 560px) {
   .book-day { grid-template-columns: auto minmax(0, 1fr); }
   .book-day-from { display: none; }
@@ -2248,7 +2261,6 @@ html.menu-open { overflow: hidden; }
   .section-head--split { grid-template-columns: 1fr; gap: 0; }
   .section-head--split .section-lede { margin-top: 20px; }
   .process-head, .partners-grid, .careers-grid { grid-template-columns: 1fr; }
-  .hero-caption { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -2282,7 +2294,6 @@ html.menu-open { overflow: hidden; }
   .hero-actions { margin-top: 28px; }
   .quickquote-wrap { --qq-lift: 48px; }
   .qq-orb { animation: none; }
-  .qq-orb--gold { width: 300px; height: 300px; left: -130px; bottom: 30px; }
   .qq-orb--blue { width: 320px; height: 320px; right: -160px; top: 150px; }
   .quickquote { padding: 22px 16px 16px; }
   .qq-title { font-size: 1.25rem; }
@@ -2326,8 +2337,7 @@ html.menu-open { overflow: hidden; }
   .hero-title { font-size: clamp(1.75rem, 9.2vw, 2.5rem); }
   .hero-actions { gap: 10px; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .eyebrow { font-size: .7rem; letter-spacing: .13em; gap: 10px; }
-  .eyebrow::before { width: 20px; }
+  .eyebrow { font-size: .7rem; letter-spacing: .13em; }
 }
 /* Very narrow phones: the half-width quote boxes need every pixel for their labels. */
 @media (max-width: 380px) {
@@ -2409,8 +2419,8 @@ html.welcome-wait .welcome, html.welcome-wait .welcome *, html.welcome-wait .wel
 .wl-word-2 { top: 70.89%; height: 13.699%; background-position: 0 100%; background-size: 100% 327.5%; animation: wl-wipe .95s var(--settle) 1.3s both; }
 .wl-sheen {   /* one band of light across the finished logo */
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  -webkit-mask: url("../img/logo-light.png") 0 0 / 100% 100% no-repeat;
-  mask: url("../img/logo-light.png") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("../img/logo-light.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("../img/logo-light.webp") 0 0 / 100% 100% no-repeat;
   background: linear-gradient(100deg, transparent 42%, rgba(255, 246, 222, .9) 50%, transparent 58%) 105% 0 / 250% 100% no-repeat;
   animation: wl-sheen 1.3s var(--glide) 2s both;
 }

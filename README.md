@@ -8,8 +8,10 @@ It's a static site (plain HTML, CSS and JavaScript) with no build step.
 index.html            the page
 assets/css/styles.css styles
 assets/js/main.js     interactions: quote form, menu, scroll effects
-assets/img/           LCS photos and logo
+assets/img/           LCS photos and logo (WebP for the page; PNG/JPG originals kept as sources)
 assets/img/stock/     Unsplash stock photos (credits in CREDITS.txt)
+assets/fonts/         Archivo font files and their licence (OFL.txt)
+_headers              security and caching headers for Netlify or Cloudflare Pages
 ```
 
 ## Live preview
@@ -27,6 +29,21 @@ Then open http://localhost:8000/.
 ## Editing
 
 When you change the CSS or JS, update the `?v=` tag on the two links in `index.html` so browsers load the new files.
+
+## Speed
+
+- Photos are WebP, about 40% smaller than the JPEGs they replaced. The hero photo comes in three widths (1280, 1920 and 2400 pixels; 720 and 1080 for the tall phone version) and the browser downloads only the one the screen needs. New photos should be saved as WebP too, at a few widths, with `width` and `height` set on the `<img>`.
+- The Archivo font is hosted with the site (`assets/fonts/`), not loaded from Google Fonts, so no other server has to answer before text appears. The Latin file is preloaded in `<head>`.
+- The page makes no requests to any other server.
+
+## Security
+
+The site has no server code or database: it is static files, and the forms only open WhatsApp or an email that the visitor sends themselves. On top of that:
+
+- A Content-Security-Policy `<meta>` tag at the top of `<head>` lets the page load and run only its own files. The two small inline scripts in `<head>` are allowed by their SHA-256 hashes. **If you edit either inline script, its hash in the policy must be updated**, or the browser will block it (the console says which hash it expected). To add a service from another domain (for example Google Tag Manager), add that domain to the matching rule in the policy.
+- Every text field has a `maxlength`, so nothing very long can be pasted into the WhatsApp or email links.
+- Links that open a new tab use `rel="noopener"`, and WhatsApp opens with no link back to this page.
+- `_headers` adds what a `<meta>` tag cannot: HTTPS only (HSTS), no framing by other sites, `nosniff`, a permissions policy, and long caching for CSS, JS, fonts and images. GitHub Pages ignores this file; Netlify and Cloudflare Pages apply it as is.
 
 The "How it works" film is not a video file. It is drawn in HTML and SVG inside `.film-stage` in `index.html`, styled in the "How it works" part of `styles.css`, and played by the timeline in `main.js` (search for "explainer film"). Each cue gives a start time and a length in seconds. To inspect a moment, open the browser console and run `lcsFilm.seek(12)` (pauses on second 12), then `lcsFilm.play()`.
 
@@ -46,13 +63,13 @@ The quote form has two send buttons: "Send on WhatsApp" opens WhatsApp to 079 69
 
 The "Lost or stolen property" row opens a report form (`#report-dialog` in `index.html`; "Lost or stolen property" in `main.js`). It starts with a call band for anything that just happened, then asks for what is missing (a type and a description), the trip (date, time, where the person got on and off, fleet number, where they sat) and a name and cell number. Choosing "It was stolen" adds a police case number field; choosing a phone reminds them to give a number that still works. The report goes to WhatsApp on 079 697 5709 so it is seen quickly, and "Email it instead" sends the same report to info@.
 
-After hours, from 18:00 to 08:00 South African time, the "Talk to us" button in the header becomes "Book a call with us" and the phone call button on phones becomes "Book a call". Instead of dialling, they open a form where the visitor picks a half-hour slot from 08:00 to 17:30 on the next day (or the same day, after midnight) and leaves a name and cell number. The booking reaches LCS by email, like the other forms. At 08:00 both buttons go back to calling. The clock is the office's, whatever the visitor's own time zone is. To see the evening version during the day, add `?preview=after-hours` to the address. The opening and closing hours are `OPEN` and `CLOSE` in the "After hours" part of `main.js`; the form is `#book-dialog` in `index.html`. Bookings are requests, not reserved slots: two people can pick the same time, so LCS confirms by calling. A booking service (such as Google Calendar appointment schedules, Calendly or Cal.com) would be needed to hide taken slots.
+After hours, from 18:00 to 08:00 South African time, the "Talk to us" button in the header becomes "Book a call with us" and the phone call button on phones becomes "Book a call". Instead of dialling, they open a form where the visitor picks a half-hour slot from 08:00 to 17:30 on the next day (or the same day, after midnight) and leaves a name and cell number. Like the quote form, it has two buttons, "Book on WhatsApp" (079 697 5709) and "Book by email" (info@): after one is used it gets a tick and the other pulses gold, so the booking reaches LCS both ways. At 08:00 both buttons go back to calling. The clock is the office's, whatever the visitor's own time zone is. To see the evening version during the day, add `?preview=after-hours` to the address. The opening and closing hours are `OPEN` and `CLOSE` in the "After hours" part of `main.js`; the form is `#book-dialog` in `index.html`. Bookings are requests, not reserved slots: two people can pick the same time, so LCS confirms by calling. A booking service (such as Google Calendar appointment schedules, Calendly or Cal.com) would be needed to hide taken slots.
 
 ## Before launch
 
 - Remove the `noindex` robots tag from `index.html`. It keeps the preview out of search results.
 - Confirm the physical address with LCS (the phone number 079 697 5709 and info@langalibalele.co.za are confirmed).
-- Make sure someone watches the WhatsApp line on 079 697 5709: quote requests and lost or stolen property reports arrive there.
+- Make sure someone watches the WhatsApp line on 079 697 5709: quote requests, after-hours call bookings and lost or stolen property reports arrive there.
 - Confirm the office hours (08:00 to 18:00, every day) and who answers the after-hours call bookings.
 - Get the PUTCO logo file from LCS, with permission to use it.
 - Replace the stock photos with LCS's own photos when they're available.

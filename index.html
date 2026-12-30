@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: only this site's own files may load or run. The two inline scripts below are allowed by their
+       SHA-256 hashes, so if either one is edited its hash here must be updated (see README, "Security"). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-e2g5HkZP+fghbsY1m7moq4GopOo7zRRaAHNyQ2Q7oSI=' 'sha256-5x1KMaf3KJJpu0I/gjMkReEQa17QOJKx3skbC6fNfXY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bus Hire in Pretoria &amp; Soshanguve | Langalibalele Commuter Services</title>
   <meta name="description" content="Langalibalele Commuter Services (Pty) Ltd is a PUTCO sub-contractor based in Soshanguve, Pretoria. Hire a bus for funerals, churches, schools, sports clubs and staff transport, and request a quote online.">
   <link rel="canonical" href="https://langalibalele.co.za/">
@@ -22,14 +26,12 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preload" as="image" href="assets/img/hero-depot-wide.jpg" media="(min-width: 761px)">
-  <link rel="preload" as="image" href="assets/img/hero-depot-tall.jpg" media="(max-width: 760px)">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-depot-wide-1280.webp 1280w, assets/img/hero-depot-wide-1920.webp 1920w, assets/img/hero-depot-wide-2400.webp 2400w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-depot-tall-720.webp 720w, assets/img/hero-depot-tall-1080.webp 1080w" imagesizes="100vw" media="(max-width: 760px)" fetchpriority="high">
   <!-- Change ?v= whenever styles.css or main.js changes, so browsers fetch the new file -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30e">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30j">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
@@ -263,7 +265,7 @@
     <!-- Logo (reversed version, over the dark hero). Once the visitor scrolls, it glides
          to the top centre and becomes the floating menu button below. -->
     <a class="brand" href="#top" aria-label="Langalibalele Commuter Services, back to top">
-      <img class="brand-logo" src="assets/img/logo-light.png" width="640" height="292" alt="">
+      <img class="brand-logo" src="assets/img/logo-light.webp" width="640" height="292" alt="">
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -290,7 +292,7 @@
 <!-- Floating logo: shown at the top centre while scrolling. Opens the menu. -->
 <button class="float-logo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu"
         aria-label="Open menu" aria-hidden="true" tabindex="-1" data-float-logo data-menu-open>
-  <img src="assets/img/logo-light.png" width="640" height="292" alt="">
+  <img src="assets/img/logo-light.webp" width="640" height="292" alt="">
   <span class="float-logo-menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></span>
 </button>
 
@@ -304,8 +306,8 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true">
       <picture>
-        <source media="(max-width: 760px)" srcset="assets/img/hero-depot-tall.jpg" width="1080" height="1440">
-        <img src="assets/img/hero-depot-wide.jpg" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-width: 760px)" srcset="assets/img/hero-depot-tall-720.webp 720w, assets/img/hero-depot-tall-1080.webp 1080w" sizes="100vw" width="1080" height="1440">
+        <img src="assets/img/hero-depot-wide-1920.webp" srcset="assets/img/hero-depot-wide-1280.webp 1280w, assets/img/hero-depot-wide-1920.webp 1920w, assets/img/hero-depot-wide-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high">
       </picture>
     </div>
     <svg class="hero-burst" aria-hidden="true"><use href="#emblem"/></svg>
@@ -322,13 +324,11 @@
       </div>
     </div>
 
-    <p class="hero-caption hero-anim" style="--d:.8s"><span class="dot" aria-hidden="true"></span>Our fleet at the Soshanguve depot</p>
   </section>
 
   <!-- Quote form: the only one on the page, a frosted-glass panel on a navy band. Every "Get a quote" link points here (#quote).
        There is no server: on send, the visitor's email app opens with the request filled in. -->
   <div class="container quickquote-wrap" id="quote">
-    <span class="qq-orb qq-orb--gold" aria-hidden="true"></span>
     <span class="qq-orb qq-orb--blue" aria-hidden="true"></span>
     <form class="quickquote reveal" data-quickquote novalidate aria-labelledby="qq-title">
       <div class="qq-head">
@@ -367,11 +367,11 @@
       <div class="qq-fields">
         <div class="qq-field qq-field--wide">
           <label for="qq-pickup"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Pick-up address</label>
-          <input id="qq-pickup" name="pickup" type="text" required placeholder="House or stand no., street or block, area" data-location="pickup">
+          <input id="qq-pickup" maxlength="200" name="pickup" type="text" required placeholder="House or stand no., street or block, area" data-location="pickup">
         </div>
         <div class="qq-field qq-field--wide">
           <label for="qq-destination"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Destination address</label>
-          <input id="qq-destination" name="destination" type="text" required placeholder="Venue name, street address, town" data-location="destination">
+          <input id="qq-destination" maxlength="200" name="destination" type="text" required placeholder="Venue name, street address, town" data-location="destination">
         </div>
         <div class="qq-field">
           <label for="qq-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Trip date</label>
@@ -391,19 +391,19 @@
         </div>
         <div class="qq-field">
           <label for="qq-name"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Your name</label>
-          <input id="qq-name" name="name" type="text" required autocomplete="name" placeholder="Full name">
+          <input id="qq-name" maxlength="80" name="name" type="text" required autocomplete="name" placeholder="Full name">
         </div>
         <div class="qq-field">
           <label for="qq-phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Cell number</label>
-          <input id="qq-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
+          <input id="qq-phone" maxlength="20" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
         </div>
         <div class="qq-field qq-field--email">
           <label for="qq-email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email <span class="qq-opt">(optional)</span></label>
-          <input id="qq-email" name="email" type="email" autocomplete="email" placeholder="you@example.co.za">
+          <input id="qq-email" maxlength="120" name="email" type="email" autocomplete="email" placeholder="you@example.co.za">
         </div>
         <div class="qq-field qq-field--wide">
           <label for="qq-notes"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Notes <span class="qq-opt">(optional)</span></label>
-          <textarea id="qq-notes" name="notes" rows="1" placeholder="Stops along the way, waiting time, luggage, accessibility needs"></textarea>
+          <textarea id="qq-notes" maxlength="800" name="notes" rows="1" placeholder="Stops along the way, waiting time, luggage, accessibility needs"></textarea>
         </div>
 
         <div class="qq-aside">
@@ -476,7 +476,7 @@
 
       <div class="paths-grid">
         <a class="path-card path-card--wide reveal" href="#quote" aria-labelledby="path-hire-title path-hire-action" aria-describedby="path-hire-text">
-          <img class="path-media" src="assets/img/stock/hire-group-trip-1000.jpg" srcset="assets/img/stock/hire-group-trip-640.jpg 640w, assets/img/stock/hire-group-trip-1000.jpg 1000w, assets/img/stock/hire-group-trip-1600.jpg 1600w"
+          <img class="path-media" src="assets/img/stock/hire-group-trip-1000.webp" srcset="assets/img/stock/hire-group-trip-640.webp 640w, assets/img/stock/hire-group-trip-1000.webp 1000w, assets/img/stock/hire-group-trip-1600.webp 1600w"
                sizes="(max-width: 760px) 84vw, (max-width: 1080px) 92vw, 820px" width="1600" height="1064" alt="" loading="lazy" decoding="async" style="--pos: 52% 30%">
           <span class="path-chip"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Private hire</span>
           <span class="path-body">
@@ -490,7 +490,7 @@
           </span>
         </a>
         <a class="path-card reveal" style="--d:.06s" href="#partners" aria-labelledby="path-partners-title path-partners-action" aria-describedby="path-partners-text">
-          <img class="path-media" src="assets/img/stock/partners-handshake-1000.jpg" srcset="assets/img/stock/partners-handshake-640.jpg 640w, assets/img/stock/partners-handshake-1000.jpg 1000w"
+          <img class="path-media" src="assets/img/stock/partners-handshake-1000.webp" srcset="assets/img/stock/partners-handshake-640.webp 640w, assets/img/stock/partners-handshake-1000.webp 1000w"
                sizes="(max-width: 760px) 84vw, (max-width: 1080px) 46vw, 400px" width="1000" height="668" alt="" loading="lazy" decoding="async" style="--pos: 56% 45%">
           <span class="path-chip"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Partners &amp; tenders</span>
           <span class="path-body">
@@ -503,7 +503,7 @@
           </span>
         </a>
         <a class="path-card reveal" style="--d:.12s" href="#commuters" aria-labelledby="path-commuters-title path-commuters-action" aria-describedby="path-commuters-text">
-          <img class="path-media" src="assets/img/stock/commuters-window-1000.jpg" srcset="assets/img/stock/commuters-window-640.jpg 640w, assets/img/stock/commuters-window-1000.jpg 1000w"
+          <img class="path-media" src="assets/img/stock/commuters-window-1000.webp" srcset="assets/img/stock/commuters-window-640.webp 640w, assets/img/stock/commuters-window-1000.webp 1000w"
                sizes="(max-width: 760px) 84vw, (max-width: 1080px) 46vw, 400px" width="1000" height="1500" alt="" loading="lazy" decoding="async" style="--pos: 40% 52%">
           <span class="path-chip"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Commuters</span>
           <span class="path-body">
@@ -516,7 +516,7 @@
           </span>
         </a>
         <a class="path-card path-card--wide reveal" style="--d:.18s" href="#careers" aria-labelledby="path-careers-title path-careers-action" aria-describedby="path-careers-text">
-          <img class="path-media" src="assets/img/stock/careers-workshop-1000.jpg" srcset="assets/img/stock/careers-workshop-640.jpg 640w, assets/img/stock/careers-workshop-1000.jpg 1000w, assets/img/stock/careers-workshop-1600.jpg 1600w"
+          <img class="path-media" src="assets/img/stock/careers-workshop-1000.webp" srcset="assets/img/stock/careers-workshop-640.webp 640w, assets/img/stock/careers-workshop-1000.webp 1000w, assets/img/stock/careers-workshop-1600.webp 1600w"
                sizes="(max-width: 760px) 84vw, (max-width: 1080px) 92vw, 820px" width="1600" height="1069" alt="" loading="lazy" decoding="async" style="--pos: 62% 28%">
           <span class="path-chip"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Careers</span>
           <span class="path-body">
@@ -545,7 +545,7 @@
     <div class="container">
       <div class="hire-head">
         <p class="hire-badge reveal"><span class="hire-badge-mark"><svg aria-hidden="true"><use href="#emblem"/></svg></span>Private bus hire</p>
-        <h2 id="hire-title" class="hire-title reveal">Group travel, <span class="hire-faces" aria-hidden="true"><span class="hire-face" style="--fp:47% 30%;--fz:2.0"><img src="assets/img/stock/occasion-church-640.jpg" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:47% 34%;--fz:1.7"><img src="assets/img/stock/occasion-school-640.jpg" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:44% 40%;--fz:2.0"><img src="assets/img/stock/occasion-sports-640.jpg" width="640" height="364" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:58% 46%;--fz:2.3"><img src="assets/img/stock/occasion-family-640.jpg" width="640" height="424" alt="" loading="lazy" decoding="async"></span></span> <span class="hire-line">handled with care<span class="hire-dot">.</span></span></h2>
+        <h2 id="hire-title" class="hire-title reveal">Group travel, <span class="hire-faces" aria-hidden="true"><span class="hire-face" style="--fp:47% 30%;--fz:2.0"><img src="assets/img/stock/occasion-church-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:47% 34%;--fz:1.7"><img src="assets/img/stock/occasion-school-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:44% 40%;--fz:2.0"><img src="assets/img/stock/occasion-sports-640.webp" width="640" height="364" alt="" loading="lazy" decoding="async"></span><span class="hire-face" style="--fp:58% 46%;--fz:2.3"><img src="assets/img/stock/occasion-family-640.webp" width="640" height="424" alt="" loading="lazy" decoding="async"></span></span> <span class="hire-line">handled with care<span class="hire-dot">.</span></span></h2>
         <p class="hire-lede reveal">From a family farewell to a choir on tour, your group travels together on a full-size bus with a professional driver. Pick your occasion below to start your quote.</p>
       </div>
 
@@ -565,8 +565,8 @@
         <li class="occ reveal" style="--pos:50% 92%">
           <span class="occ-num" aria-hidden="true">01</span>
           <a class="occasion" href="#quote" data-occasion="Funeral" aria-labelledby="occ-funeral-name occ-funeral-go" aria-describedby="occ-funeral-text">
-            <img class="occ-media" src="assets/img/stock/occasion-funeral-640.jpg"
-                 srcset="assets/img/stock/occasion-funeral-640.jpg 640w, assets/img/stock/occasion-funeral-1100.jpg 1100w"
+            <img class="occ-media" src="assets/img/stock/occasion-funeral-640.webp"
+                 srcset="assets/img/stock/occasion-funeral-640.webp 640w, assets/img/stock/occasion-funeral-1100.webp 1100w"
                  sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="1467" loading="lazy" decoding="async" alt="">
             <strong class="occ-name" id="occ-funeral-name">Funerals</strong>
             <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
@@ -579,8 +579,8 @@
         <li class="occ reveal" style="--pos:47% 30%;--d:0.06s">
           <span class="occ-num" aria-hidden="true">02</span>
           <a class="occasion" href="#quote" data-occasion="Church event" aria-labelledby="occ-church-name occ-church-go" aria-describedby="occ-church-text">
-            <img class="occ-media" src="assets/img/stock/occasion-church-640.jpg"
-                 srcset="assets/img/stock/occasion-church-640.jpg 640w, assets/img/stock/occasion-church-1100.jpg 1100w"
+            <img class="occ-media" src="assets/img/stock/occasion-church-640.webp"
+                 srcset="assets/img/stock/occasion-church-640.webp 640w, assets/img/stock/occasion-church-1100.webp 1100w"
                  sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
             <strong class="occ-name" id="occ-church-name">Churches</strong>
             <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
@@ -593,8 +593,8 @@
         <li class="occ reveal is-open" style="--pos:46% 60%;--d:0.12s">
           <span class="occ-num" aria-hidden="true">03</span>
           <a class="occasion" href="#quote" data-occasion="School trip" aria-labelledby="occ-school-name occ-school-go" aria-describedby="occ-school-text">
-            <img class="occ-media" src="assets/img/stock/occasion-school-640.jpg"
-                 srcset="assets/img/stock/occasion-school-640.jpg 640w, assets/img/stock/occasion-school-1100.jpg 1100w"
+            <img class="occ-media" src="assets/img/stock/occasion-school-640.webp"
+                 srcset="assets/img/stock/occasion-school-640.webp 640w, assets/img/stock/occasion-school-1100.webp 1100w"
                  sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
             <strong class="occ-name" id="occ-school-name">Schools</strong>
             <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
@@ -607,8 +607,8 @@
         <li class="occ reveal" style="--pos:40% 60%;--d:0.18s">
           <span class="occ-num" aria-hidden="true">04</span>
           <a class="occasion" href="#quote" data-occasion="Sports club or tournament" aria-labelledby="occ-sports-name occ-sports-go" aria-describedby="occ-sports-text">
-            <img class="occ-media" src="assets/img/stock/occasion-sports-640.jpg"
-                 srcset="assets/img/stock/occasion-sports-640.jpg 640w, assets/img/stock/occasion-sports-1100.jpg 1100w"
+            <img class="occ-media" src="assets/img/stock/occasion-sports-640.webp"
+                 srcset="assets/img/stock/occasion-sports-640.webp 640w, assets/img/stock/occasion-sports-1100.webp 1100w"
                  sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="625" loading="lazy" decoding="async" alt="">
             <strong class="occ-name" id="occ-sports-name">Sports clubs</strong>
             <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
@@ -621,8 +621,8 @@
         <li class="occ reveal" style="--pos:50% 34%;--d:0.24s">
           <span class="occ-num" aria-hidden="true">05</span>
           <a class="occasion" href="#quote" data-occasion="Corporate or staff transport" aria-labelledby="occ-corporate-name occ-corporate-go" aria-describedby="occ-corporate-text">
-            <img class="occ-media" src="assets/img/stock/occasion-corporate-640.jpg"
-                 srcset="assets/img/stock/occasion-corporate-640.jpg 640w, assets/img/stock/occasion-corporate-1100.jpg 1100w"
+            <img class="occ-media" src="assets/img/stock/occasion-corporate-640.webp"
+                 srcset="assets/img/stock/occasion-corporate-640.webp 640w, assets/img/stock/occasion-corporate-1100.webp 1100w"
                  sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="733" loading="lazy" decoding="async" alt="">
             <strong class="occ-name" id="occ-corporate-name">Corporate &amp; staff</strong>
             <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
@@ -635,8 +635,8 @@
         <li class="occ reveal" style="--pos:53% 62%;--d:0.30s">
           <span class="occ-num" aria-hidden="true">06</span>
           <a class="occasion" href="#quote" data-occasion="Wedding or family event" aria-labelledby="occ-family-name occ-family-go" aria-describedby="occ-family-text">
-            <img class="occ-media" src="assets/img/stock/occasion-family-640.jpg"
-                 srcset="assets/img/stock/occasion-family-640.jpg 640w, assets/img/stock/occasion-family-1100.jpg 1100w"
+            <img class="occ-media" src="assets/img/stock/occasion-family-640.webp"
+                 srcset="assets/img/stock/occasion-family-640.webp 640w, assets/img/stock/occasion-family-1100.webp 1100w"
                  sizes="(max-width: 760px) 80vw, (max-width: 1080px) 46vw, 560px" width="1100" height="729" loading="lazy" decoding="async" alt="">
             <strong class="occ-name" id="occ-family-name">Families &amp; events</strong>
             <span class="occ-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>
@@ -1156,7 +1156,7 @@
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand brand--footer" href="#top" aria-label="Langalibalele Commuter Services, back to top">
-        <img class="brand-logo" src="assets/img/logo-light.png" width="640" height="292" alt="" loading="lazy">
+        <img class="brand-logo" src="assets/img/logo-light.webp" width="640" height="292" alt="" loading="lazy">
       </a>
       <p>Langalibalele Commuter Services (Pty) Ltd. Bus hire and commuter transport from Soshanguve, Pretoria. A PUTCO sub-contractor.</p>
     </div>
@@ -1216,7 +1216,7 @@
 
     <div class="menu-top">
       <a class="menu-brand" href="#top" data-menu-link aria-label="Langalibalele Commuter Services, back to top">
-        <img src="assets/img/logo-light.png" width="640" height="292" alt="">
+        <img src="assets/img/logo-light.webp" width="640" height="292" alt="">
       </a>
       <button class="menu-close" type="button" data-menu-close autofocus>
         <span class="menu-close-text">Close</span>
@@ -1269,23 +1269,23 @@
     <div class="field-grid">
       <div class="field field--full">
         <label for="d-org">Organisation *</label>
-        <input id="d-org" name="org" type="text" required autocomplete="organization">
+        <input id="d-org" maxlength="120" name="org" type="text" required autocomplete="organization">
       </div>
       <div class="field">
         <label for="d-name">Your name *</label>
-        <input id="d-name" name="name" type="text" required autocomplete="name">
+        <input id="d-name" maxlength="80" name="name" type="text" required autocomplete="name">
       </div>
       <div class="field">
         <label for="d-email">Work email *</label>
-        <input id="d-email" name="email" type="email" required autocomplete="email">
+        <input id="d-email" maxlength="120" name="email" type="email" required autocomplete="email">
       </div>
       <div class="field">
         <label for="d-phone">Phone</label>
-        <input id="d-phone" name="phone" type="tel" autocomplete="tel">
+        <input id="d-phone" maxlength="20" name="phone" type="tel" autocomplete="tel">
       </div>
       <div class="field">
         <label for="d-ref">Tender or contract reference</label>
-        <input id="d-ref" name="ref" type="text">
+        <input id="d-ref" maxlength="80" name="ref" type="text">
       </div>
       <fieldset class="field field--full">
         <legend>Documents needed</legend>
@@ -1296,7 +1296,7 @@
       </fieldset>
       <div class="field field--full">
         <label for="d-notes">Notes</label>
-        <textarea id="d-notes" name="notes" rows="2" placeholder="Closing date, specific documents, route details…"></textarea>
+        <textarea id="d-notes" maxlength="800" name="notes" rows="2" placeholder="Closing date, specific documents, route details…"></textarea>
       </div>
     </div>
 
@@ -1330,8 +1330,8 @@
 <!-- ============ Dialog: book a call (after hours) ============ -->
 <!-- From 18:00 to 08:00 (South African time) nobody is at the office to answer, so the "Talk to us"
      button and the phone call button open this instead of dialling. The visitor picks a half-hour slot
-     from 08:00 on the next morning; the booking reaches us by email, like the other forms. main.js
-     fills in the day and the slots. -->
+     from 08:00 on the next morning and sends the booking on WhatsApp (079 697 5709) and by email (info@),
+     like the quote form: after one, the other button is pointed out. main.js fills in the day and the slots. -->
 <dialog class="modal book" id="book-dialog" aria-labelledby="book-title">
   <form class="modal-body" data-book-form novalidate>
     <button class="modal-close" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
@@ -1366,11 +1366,11 @@
     <div class="field-grid">
       <div class="field">
         <label for="b-name">Your name *</label>
-        <input id="b-name" name="name" type="text" required autocomplete="name">
+        <input id="b-name" maxlength="80" name="name" type="text" required autocomplete="name">
       </div>
       <div class="field">
         <label for="b-phone">Cell number *</label>
-        <input id="b-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
+        <input id="b-phone" maxlength="20" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
       </div>
     </div>
 
@@ -1380,7 +1380,8 @@
     </label>
 
     <div class="form-actions">
-      <button class="btn btn-navy btn-lg" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book my call</button>
+      <button class="btn btn-navy btn-lg book-send" type="submit" data-via="whatsapp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Book on WhatsApp<span class="send-done" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
+      <button class="btn btn-outline btn-lg book-send" type="submit" data-via="email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Book by email<span class="send-done" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></button>
     </div>
     <p class="form-status" role="status" aria-live="polite" data-form-status></p>
   </form>
@@ -1433,7 +1434,7 @@
     </fieldset>
     <div class="field report-desc">
       <label for="r-desc">Describe it *</label>
-      <textarea id="r-desc" name="desc" rows="2" required placeholder="Colour, brand, size, what was inside, any marks, stickers or a cover"></textarea>
+      <textarea id="r-desc" maxlength="500" name="desc" rows="2" required placeholder="Colour, brand, size, what was inside, any marks, stickers or a cover"></textarea>
     </div>
 
     <p class="report-step"><span aria-hidden="true">2</span>Your trip</p>
@@ -1448,15 +1449,15 @@
       </div>
       <div class="field field--wide-sm">
         <label for="r-from">Where you got on *</label>
-        <input id="r-from" name="from" type="text" required placeholder="Stop or area">
+        <input id="r-from" maxlength="120" name="from" type="text" required placeholder="Stop or area">
       </div>
       <div class="field field--wide-sm">
         <label for="r-to">Where you got off *</label>
-        <input id="r-to" name="to" type="text" required placeholder="Stop or area">
+        <input id="r-to" maxlength="120" name="to" type="text" required placeholder="Stop or area">
       </div>
       <div class="field">
         <label for="r-fleet">Fleet number <span class="optional">(if you saw it)</span></label>
-        <input id="r-fleet" name="fleet" type="text" placeholder="On the front of the bus">
+        <input id="r-fleet" maxlength="20" name="fleet" type="text" placeholder="On the front of the bus">
       </div>
       <div class="field">
         <label for="r-seat">Where you sat</label>
@@ -1471,11 +1472,11 @@
       </div>
       <div class="field field--full" data-stolen hidden>
         <label for="r-case">Police case number <span class="optional">(if you have one)</span></label>
-        <input id="r-case" name="caseno" type="text" placeholder="For example CAS 123/12/2026">
+        <input id="r-case" maxlength="40" name="caseno" type="text" placeholder="For example CAS 123/12/2026">
       </div>
       <div class="field field--full">
         <label for="r-more">Anything else that may help <span class="optional">(optional)</span></label>
-        <textarea id="r-more" name="more" rows="2" data-lost-hint="Where you last had it, or when you noticed it was gone" data-stolen-hint="When you noticed it was gone, and anyone you saw near it" placeholder="Where you last had it, or when you noticed it was gone"></textarea>
+        <textarea id="r-more" maxlength="800" name="more" rows="2" data-lost-hint="Where you last had it, or when you noticed it was gone" data-stolen-hint="When you noticed it was gone, and anyone you saw near it" placeholder="Where you last had it, or when you noticed it was gone"></textarea>
       </div>
     </div>
 
@@ -1483,11 +1484,11 @@
     <div class="field-grid">
       <div class="field">
         <label for="r-name">Your name *</label>
-        <input id="r-name" name="name" type="text" required autocomplete="name">
+        <input id="r-name" maxlength="80" name="name" type="text" required autocomplete="name">
       </div>
       <div class="field">
         <label for="r-phone">Cell number *</label>
-        <input id="r-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
+        <input id="r-phone" maxlength="20" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
         <span class="field-hint" data-phone-hint hidden>A number that still works, not the missing phone.</span>
       </div>
     </div>
@@ -1505,6 +1506,6 @@
   </form>
 </dialog>
 
-<script src="assets/js/main.js?v=2026-12-30e" defer></script>
+<script src="assets/js/main.js?v=2026-12-30j" defer></script>
 </body>
 </html>

@@ -29,6 +29,14 @@
     if (w) { try { w.opener = null; } catch (err) { /* already cut off */ } }
     else window.location.href = url;
   }
+  // Forms that send both ways (WhatsApp and email): tick the buttons already used and point to the rest
+  function markSent(buttons, sent) {
+    buttons.forEach(function (b) {
+      var c = b.getAttribute('data-via');
+      b.classList.toggle('is-sent', !!sent[c]);
+      b.classList.toggle('is-next', !sent[c]);
+    });
+  }
   function listOf(names) {   // ['a', 'b', 'c'] -> 'a, b and c'
     return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0] || '';
   }
@@ -1048,11 +1056,7 @@
       }
       sent[chan] = true;
       var both = sent.whatsapp && sent.email;
-      qVia.forEach(function (b) {   // tick what was sent, point to what is left
-        var c = b.getAttribute('data-via');
-        b.classList.toggle('is-sent', !!sent[c]);
-        b.classList.toggle('is-next', !sent[c]);
-      });
+      markSent(qVia, sent);
       qSetStatus('success', both
         ? ['Your request is now open in WhatsApp and in your email. Press send in each and we will get back to you. Didn\u2019t open? Call ',
            { href: 'tel:' + LCS.phoneIntl, text: LCS.phone }, '.']
@@ -1103,7 +1107,8 @@
      From 18:00 to 08:00 on the office clock (South African time, UTC+2 all year, so it is right
      wherever the visitor is) nobody is there to answer. The "Talk to us" button and the phone call
      button then stop dialling and open a booking form: the visitor picks a half-hour slot from 08:00
-     on the next morning (or this morning, after midnight) and the booking reaches us by email. At
+     on the next morning (or this morning, after midnight) and sends the booking on WhatsApp and by
+     email, like the quote form (after one, the other button is pointed out). At
      08:00 both buttons go back to calling. Add ?preview=after-hours to the address to see the
      evening version during the day. */
   (function () {
@@ -1122,6 +1127,11 @@
       p.day = { aria: p.el.getAttribute('aria-label'), icon: p.use.getAttribute('href'), texts: p.texts.map(function (t) { return t.textContent; }) };
     });
     var after = null, booking = null;
+    var bookVia = $$('[data-via]', form), via = 'whatsapp', sent = {};
+    form.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-via]');
+      if (b) via = b.getAttribute('data-via');
+    });
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
     // The office clock: shift UTC by two hours and read the UTC fields
@@ -1169,6 +1179,8 @@
       $('[data-book-when]', form).textContent = booking.when;
       $('[data-book-date]', form).textContent = booking.date;
       setStatus(form, '', '');
+      sent = {};
+      bookVia.forEach(function (b) { b.classList.remove('is-sent', 'is-next'); });
       dlg.showModal();
       track('call_booking_open', { from: e.currentTarget === talk ? 'header' : 'call button' });
     }
@@ -1203,9 +1215,22 @@
         ['Name', name],
         ['Cell number', phone]
       ]) + '\n\n(Booked after hours on the website)';
-      window.location.href = mailUrl(bookSubject, bookBody);
-      setStatus(form, 'Your email app should now open with your booking. Press send and we will call you ' + day.when.toLowerCase() + ', ' + day.date + ', at ' + slotTime + '.', 'success');
-      track('call_booking', { slot: slotTime });
+      var chan = (e.submitter && e.submitter.getAttribute('data-via')) || via;
+      if (chan === 'email') {
+        window.location.href = mailUrl(bookSubject, bookBody);
+      } else {
+        chan = 'whatsapp';
+        openWhatsApp('*' + bookSubject + '*\n\n' + bookBody);
+      }
+      sent[chan] = true;
+      markSent(bookVia, sent);
+      var callAt = ' we will call you ' + day.when.toLowerCase() + ', ' + day.date + ', at ' + slotTime + '.';
+      setStatus(form, sent.whatsapp && sent.email
+        ? 'Your booking is now open in WhatsApp and in your email. Press send in each and' + callAt
+        : chan === 'whatsapp'
+          ? 'WhatsApp should now open with your booking. Press send there, then tap \u201cBook by email\u201d so our office has it too. Once it is sent,' + callAt
+          : 'Your email app should now open with your booking. Press send there, then tap \u201cBook on WhatsApp\u201d so it reaches our phone too. Once it is sent,' + callAt, 'success');
+      track('call_booking', { slot: slotTime, channel: chan, both: !!(sent.whatsapp && sent.email) });
     });
 
     update();
