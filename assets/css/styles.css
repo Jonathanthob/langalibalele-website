@@ -546,7 +546,7 @@ html.menu-open { overflow: hidden; }
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
   margin-top: 18px;
 }
-.qq-field--wide, .qq-submit, .qq-aside { grid-column: span 2; }
+.qq-field--wide, .qq-send, .qq-aside { grid-column: span 2; }
 .qq-field {
   position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px;
   min-height: 68px; padding: 10px 16px; border-radius: var(--radius-sm);
@@ -594,9 +594,12 @@ html.menu-open { overflow: hidden; }
 }
 .stepper-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-950); }
 
+/* Two send buttons side by side: WhatsApp (gold) and email (glass). After one is used it gets a
+   tick and the other one pulses a gold ring, so the request reaches LCS both ways. */
+.qq-send { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .qq-submit {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  padding: 0 24px 0 14px; min-height: 68px; border: 0; border-radius: var(--radius-sm);
+  position: relative; display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 0 14px 0 12px; min-height: 68px; border: 0; border-radius: var(--radius-sm);
   background: var(--gold); color: var(--navy-950); text-align: left;
   box-shadow: 0 16px 34px -14px rgba(201, 168, 76, .65);
   transition: background-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
@@ -605,9 +608,30 @@ html.menu-open { overflow: hidden; }
 .qq-submit:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 .qq-submit-icon { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--navy-900); color: var(--gold); }
 .qq-submit-icon .icon { width: 19px; height: 19px; }
-.qq-submit-text { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+.qq-submit-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; white-space: nowrap; }
 .qq-submit-text strong { font-size: 1.02rem; font-weight: 800; }
-.qq-submit-text small { font-size: .76rem; font-weight: 600; color: rgba(7, 15, 32, .7); margin-top: 2px; }
+.qq-submit-text small { font-size: .76rem; font-weight: 600; color: rgba(7, 15, 32, .7); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
+.qq-submit--mail { background: rgba(255, 255, 255, .08); color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.qq-submit--mail:hover { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42); }
+.qq-submit--mail .qq-submit-icon { background: rgba(255, 255, 255, .1); }
+.qq-submit--mail .qq-submit-text small { color: rgba(255, 255, 255, .66); }
+.qq-submit--mail.is-next { box-shadow: inset 0 0 0 1.5px var(--gold); }
+.qq-submit-done {
+  display: none; place-items: center; flex: none; margin-left: auto; width: 24px; height: 24px; border-radius: 50%;
+  background: #2E9E62; color: var(--white); animation: qqDone .45s var(--ease) both;
+}
+.qq-submit-done .icon { width: 14px; height: 14px; stroke-width: 2.6; }
+.qq-submit.is-sent .qq-submit-done { display: grid; }
+.qq-submit::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+}
+.qq-submit.is-next::after { animation: qqNext 1.6s var(--ease) 3; }
+@keyframes qqDone { from { transform: scale(0); } 60% { transform: scale(1.15); } }
+@keyframes qqNext { from { opacity: 1; box-shadow: 0 0 0 0 rgba(201, 168, 76, .6); } to { opacity: 0; box-shadow: 0 0 0 14px rgba(201, 168, 76, 0); } }
+@media (max-width: 1180px) {
+  .qq-send { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qq-submit { min-height: 60px; }
+}
 
 .qq-status { grid-column: 1 / -1; font-size: .9rem; font-weight: 600; margin-top: 4px; }
 .qq-status:empty { display: none; }
@@ -2111,6 +2135,82 @@ html.menu-open { overflow: hidden; }
   .book .field-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- Lost or stolen property report ----------
+   Opened from the "Lost or stolen property" row in Ride with us. A navy call band for anything that
+   just happened, then three numbered steps: what is missing, the trip, and how to reach the person. */
+/* The report is long on phones, so its close button stays pinned to the top corner while it scrolls
+   (same spot as the other dialogs' close button when at the top). */
+.report .modal-close {
+  position: sticky; z-index: 3; top: 14px; float: right;
+  margin: calc(18px - clamp(28px, 4vw, 44px)) calc(18px - clamp(28px, 4vw, 44px)) 0 12px;
+  box-shadow: 0 6px 16px -8px rgba(7, 15, 32, .35);
+}
+.report-urgent {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  margin-top: 20px; padding: 13px 14px 13px 16px; border-radius: 18px;
+  color: var(--white); background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.report-urgent:hover { transform: translateY(-1px); box-shadow: 0 18px 30px -20px rgba(7, 15, 32, .8); }
+.report-urgent:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.report-urgent-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, .55); color: var(--gold);
+}
+.report-urgent-icon .icon { width: 18px; height: 18px; }
+.report-urgent:hover .report-urgent-icon .icon, .report-urgent:focus-visible .report-urgent-icon .icon { animation: phoneRing .8s var(--ease) both; }
+.report-urgent-text { display: grid; gap: 2px; min-width: 0; }
+.report-urgent-when { font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.report-urgent-call { font-family: var(--display); font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.report-urgent-num { white-space: nowrap; }
+.report-urgent-go {
+  padding: 8px 18px; border-radius: 999px; font-size: .84rem; font-weight: 800;
+  color: var(--navy-950); background: var(--gold); transition: background-color .2s;
+}
+.report-urgent:hover .report-urgent-go { background: var(--gold-hover); }
+.report-urgent-mark { position: absolute; z-index: -1; right: 54px; top: 50%; width: 120px; height: 140px; transform: translateY(-50%); color: rgba(201, 168, 76, .1); pointer-events: none; }
+
+.report-kind { margin-top: 18px; padding: 0; border: 0; min-width: 0; }
+.report-step {
+  display: flex; align-items: center; gap: 10px; margin-top: 28px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--navy);
+}
+.report-step span {
+  display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%;
+  background: var(--navy); color: var(--gold); font-size: .72rem; letter-spacing: 0;
+}
+.report-step::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.report-items { margin-top: 14px; padding: 0; border: 0; min-width: 0; }
+.report-picks { display: flex; flex-wrap: wrap; gap: 7px; }
+.pick { position: relative; display: block; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.pick span {
+  display: block; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  font-size: .9rem; font-weight: 700; color: var(--ink); border: 1px solid var(--line); background: var(--paper);
+  transition: background-color .2s, border-color .2s, color .2s, box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+.pick:hover span { border-color: rgba(15, 27, 48, .25); transform: translateY(-1px); }
+.pick input:checked + span { color: var(--white); background: var(--navy); border-color: var(--navy); box-shadow: 0 10px 20px -12px rgba(31, 56, 100, .8); }
+.pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.was-validated .report-items:has(input:invalid) .pick span { border-color: rgba(180, 55, 47, .45); }
+.report-desc { margin-top: 14px; }
+.report textarea { min-height: 72px; }
+.report .field-grid { margin-top: 14px; }
+.field-hint { font-size: .78rem; font-weight: 600; color: var(--gold-ink); }
+.report .consent { margin-top: 22px; }
+.report .form-actions { margin-top: 20px; }
+.report-alt { margin-top: 12px; text-align: center; font-size: .88rem; color: var(--muted); }
+.report-alt .link-btn { font-weight: 700; color: var(--navy); }
+.report-alt .link-btn:hover { color: var(--gold-ink); }
+@media (max-width: 560px) {
+  .report-urgent { grid-template-columns: auto minmax(0, 1fr); }
+  .report-urgent-go { display: none; }
+  .report-urgent-call { font-size: 1rem; }
+  .report .field-grid { gap: 14px 12px; }
+  .field--wide-sm { grid-column: 1 / -1; }
+}
+
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
@@ -2195,8 +2295,8 @@ html.menu-open { overflow: hidden; }
   .qq-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .qq-field { min-height: 62px; padding: 9px 12px; }
   .qq-field label { gap: 5px; font-size: .66rem; letter-spacing: .05em; overflow: hidden; text-overflow: ellipsis; }
-  .qq-field--wide, .qq-field--passengers, .qq-field--email, .qq-submit, .qq-aside { grid-column: 1 / -1; }
-  .qq-submit { order: 1; }
+  .qq-field--wide, .qq-field--passengers, .qq-field--email, .qq-send, .qq-aside { grid-column: 1 / -1; }
+  .qq-send { order: 1; }
   .qq-status { order: 2; }
   .qq-aside { order: 3; margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .14); }
   .trust { padding-top: 48px; }

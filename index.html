@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="assets/img/hero-depot-wide.jpg" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/img/hero-depot-tall.jpg" media="(max-width: 760px)">
   <!-- Change ?v= whenever styles.css or main.js changes, so browsers fetch the new file -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30e">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
@@ -55,7 +55,7 @@
     })(document.documentElement);
   </script>
 
-  <!-- Structured business data. Confirm address and phone with LCS before launch (audit questions 2 and 3). -->
+  <!-- Structured business data. Phone and email confirmed by LCS; confirm the address before launch (audit question 2). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,7 +66,7 @@
     "image": "https://langalibalele.co.za/assets/img/og-image.jpg",
     "logo": "https://langalibalele.co.za/assets/img/logo.png",
     "description": "Bus hire and commuter transport from Soshanguve, Pretoria. A PUTCO sub-contractor.",
-    "telephone": "+27634950211",
+    "telephone": "+27796975709",
     "email": "info@langalibalele.co.za",
     "address": {
       "@type": "PostalAddress",
@@ -251,6 +251,7 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.4 20.6l1.4-4.4A8.7 8.7 0 1 1 7.9 19.3z"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.7 7.4) scale(.39)" fill="currentColor" stroke="none"/></symbol>
   </defs>
 </svg>
 
@@ -276,7 +277,7 @@
     </nav>
 
     <div class="header-actions">
-      <a class="header-phone" href="tel:+27634950211" aria-label="Talk to us: call 063 495 0211"><span class="header-phone-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span><span class="header-phone-text" aria-hidden="true"><span>Talk to us</span><span>063 495 0211</span></span></a>
+      <a class="header-phone" href="tel:+27796975709" aria-label="Talk to us: call 079 697 5709"><span class="header-phone-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span><span class="header-phone-text" aria-hidden="true"><span>Talk to us</span><span>079 697 5709</span></span></a>
       <a class="btn btn-gold btn-sm" href="#quote">Get a quote</a>
       <button class="nav-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu" data-menu-open>
         <span class="sr-only">Open menu</span>
@@ -407,12 +408,22 @@
 
         <div class="qq-aside">
           <p class="qq-privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>We only use these details to prepare your quote. <button type="button" class="link-btn" data-open-dialog="privacy-dialog">Privacy</button></p>
-          <a class="qq-call" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Prefer to talk? <strong>063 495 0211</strong></a>
+          <a class="qq-call" href="tel:+27796975709"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Prefer to talk? <strong>079 697 5709</strong></a>
         </div>
-        <button class="qq-submit" type="submit">
-          <span class="qq-submit-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-          <span class="qq-submit-text"><strong>Get my quote</strong><small>Opens your email, ready to send</small></span>
-        </button>
+        <!-- Two ways to send the same request: WhatsApp to 079 697 5709 and email to info@. After one,
+             main.js points to the other so the request lands in both places. -->
+        <div class="qq-send" role="group" aria-label="Send your quote request">
+          <button class="qq-submit qq-submit--wa" type="submit" data-via="whatsapp">
+            <span class="qq-submit-icon"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <span class="qq-submit-text"><strong>Send on WhatsApp</strong><small>079 697 5709</small></span>
+            <span class="qq-submit-done" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="qq-submit qq-submit--mail" type="submit" data-via="email">
+            <span class="qq-submit-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="qq-submit-text"><strong>Send by email</strong><small>info@langalibalele.co.za</small></span>
+            <span class="qq-submit-done" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          </button>
+        </div>
         <p class="qq-status" role="status" aria-live="polite" data-qq-status></p>
       </div>
     </form>
@@ -545,7 +556,7 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>We reply by phone or email</li>
         </ul>
         <div class="hire-cta">
-          <a class="hire-call" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>063 495 0211</a>
+          <a class="hire-call" href="tel:+27796975709"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>079 697 5709</a>
           <a class="hire-pill" href="#quote">Get a quote <span class="hire-pill-go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></a>
         </div>
       </div>
@@ -657,7 +668,7 @@
           <p class="section-lede">Send your trip details in one go, with no back-and-forth phone calls. We check which buses are free and come back to you with a quote.</p>
           <div class="process-actions">
             <a class="btn btn-gold btn-lg" href="#quote">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="process-call" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>063 495 0211</a>
+            <a class="process-call" href="tel:+27796975709"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>079 697 5709</a>
           </div>
         </div>
       </div>
@@ -698,7 +709,7 @@
               <div class="fs-title fs-t1"><span class="fs-num fx">01</span><p class="fs-head"><span class="mr"><span>Share</span></span> <span class="mr"><span>your trip.</span></span></p><p class="fs-sub fx">Date, pick-up, destination, group size and type of trip.</p></div>
               <div class="fs-title fs-t2"><span class="fs-num fx">02</span><p class="fs-head"><span class="mr"><span>Get your</span></span> <span class="mr"><span>quote.</span></span></p><p class="fs-sub fx">We confirm bus availability and send your quote by phone or email.</p></div>
               <div class="fs-title fs-t3"><span class="fs-num fx">03</span><p class="fs-head"><span class="mr"><span>Confirm</span></span> <span class="mr"><span>and travel.</span></span></p><p class="fs-sub fx">Accept the quote and we assign your bus and driver.</p></div>
-              <div class="fs-title fs-tend"><p class="fs-head"><span class="mr"><span>You travel.</span></span> <span class="mr"><span>We handle</span></span> <span class="mr"><span>the rest.</span></span></p><p class="fs-sub fs-cta fx">Request a quote<i></i>063 495 0211</p></div>
+              <div class="fs-title fs-tend"><p class="fs-head"><span class="mr"><span>You travel.</span></span> <span class="mr"><span>We handle</span></span> <span class="mr"><span>the rest.</span></span></p><p class="fs-sub fs-cta fx">Request a quote<i></i>079 697 5709</p></div>
             </div>
 
             <div class="fs-panel">
@@ -946,7 +957,7 @@
         <p class="section-lede reveal">For transport principals, municipalities and companies that need dependable staff transport. Request our company profile and compliance documents for tenders, vendor registration and contract reviews.</p>
         <div class="btn-row reveal">
           <button class="btn btn-gold" type="button" data-open-dialog="docs-dialog">Request the compliance pack <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <a class="btn btn-ghost" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a>
+          <a class="btn btn-ghost" href="tel:+27796975709"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call the office</a>
         </div>
       </div>
 
@@ -1109,12 +1120,12 @@
           </a>
         </li>
         <li class="reveal" style="--d:.16s">
-          <a class="ride-row" href="mailto:info@langalibalele.co.za" data-mail="lost">
+          <a class="ride-row" href="https://wa.me/27796975709" data-report aria-haspopup="dialog">
             <span class="ride-no" aria-hidden="true">03</span>
             <div class="ride-copy">
-              <h3>Lost property</h3>
-              <span class="ride-desc">Left something on one of our buses? Send the date, route and fleet number and we will check with the depot.</span>
-              <span class="ride-action">Report lost property</span>
+              <h3>Lost or stolen property</h3>
+              <span class="ride-desc">Left something on one of our buses, or had something stolen? Tell us what it is and which trip, and your report reaches our WhatsApp line straight away.</span>
+              <span class="ride-action">Report it</span>
             </div>
             <span class="ride-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
           </a>
@@ -1133,7 +1144,7 @@
       </div>
       <div class="btn-row">
         <a class="btn btn-gold btn-lg" href="#quote">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="tel:+27634950211"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 063 495 0211</a>
+        <a class="btn btn-ghost btn-lg" href="tel:+27796975709"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 079 697 5709</a>
       </div>
     </div>
   </section>
@@ -1165,7 +1176,7 @@
     <div class="footer-col">
       <h3>Contact</h3>
       <ul class="footer-contact">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+27634950211">063 495 0211</a></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+27796975709">079 697 5709</a></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@langalibalele.co.za">info@langalibalele.co.za</a></li>
       </ul>
     </div>
@@ -1193,7 +1204,7 @@
 </div><!-- /.site-frame -->
 
 <!-- Floating call button (phones only) -->
-<a class="call-float" href="tel:+27634950211" aria-label="Call us on 063 495 0211">
+<a class="call-float" href="tel:+27796975709" aria-label="Call us on 079 697 5709">
   <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
   <span class="call-float-label">Call us</span>
 </a>
@@ -1233,7 +1244,7 @@
           <a class="btn btn-gold btn-lg" href="#quote" data-menu-link>Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="menu-contact">
-          <li><span>Call</span><a href="tel:+27634950211">063 495 0211</a></li>
+          <li><span>Call</span><a href="tel:+27796975709">079 697 5709</a></li>
           <li><span>Email</span><a href="mailto:info@langalibalele.co.za">info@langalibalele.co.za</a></li>
           <li><span>Head office</span><address>27 Jan Booysen Street, Annlin, Pretoria</address></li>
         </ul>
@@ -1309,9 +1320,9 @@
     <p class="eyebrow">POPIA</p>
     <h2 id="privacy-title">How we handle your information</h2>
     <div class="prose">
-      <p>This website does not store anything you type into its forms. When you press send, your details open in your email app, and they reach us only when you send that email.</p>
-      <p>We use what you send to answer your quote request, application or enquiry. We do not sell your information.</p>
-      <p>To ask what we hold about you, or to have it corrected or deleted, call <a href="tel:+27634950211">063 495 0211</a> or email <a href="mailto:info@langalibalele.co.za">info@langalibalele.co.za</a>.</p>
+      <p>This website does not store anything you type into its forms. When you press send, your details open in WhatsApp or your email app, and they reach us only when you send that message.</p>
+      <p>We use what you send to answer your quote request, property report, application or enquiry. We do not sell your information.</p>
+      <p>To ask what we hold about you, or to have it corrected or deleted, call <a href="tel:+27796975709">079 697 5709</a> or email <a href="mailto:info@langalibalele.co.za">info@langalibalele.co.za</a>.</p>
     </div>
   </div>
 </dialog>
@@ -1375,6 +1386,125 @@
   </form>
 </dialog>
 
-<script src="assets/js/main.js?v=2026-12-30c" defer></script>
+<!-- ============ Dialog: lost or stolen property ============ -->
+<!-- The "Lost or stolen property" row in Ride with us opens this. It asks for what the depot needs to
+     find an item: what it is, the trip (day, time, stops, fleet number) and where the person sat. The
+     report goes to the WhatsApp line on 079 697 5709 so it is seen quickly; "Email it instead" sends the
+     same report to info@. A theft also asks for a police case number. main.js handles it. -->
+<dialog class="modal report" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal-body" data-report-form novalidate>
+    <button class="modal-close" type="button" data-close-dialog aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="eyebrow">Lost or stolen property</p>
+    <h2 id="report-title">Help us find it</h2>
+    <p class="modal-lede">A few details make it much easier for our depot to track it down. Your report goes straight to our WhatsApp line.</p>
+
+    <a class="report-urgent" href="tel:+27796975709">
+      <span class="report-urgent-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+      <span class="report-urgent-text">
+        <span class="report-urgent-when">Just happened?</span>
+        <strong class="report-urgent-call">Call us now on <span class="report-urgent-num">079 697 5709</span></strong>
+      </span>
+      <span class="report-urgent-go" aria-hidden="true">Call</span>
+      <svg class="report-urgent-mark" aria-hidden="true" focusable="false"><use href="#emblem"/></svg>
+    </a>
+
+    <fieldset class="report-kind">
+      <legend class="sr-only">What happened?</legend>
+      <div class="segmented">
+        <input type="radio" id="r-lost" name="kind" value="Lost" checked>
+        <label for="r-lost">I lost something</label>
+        <input type="radio" id="r-stolen" name="kind" value="Stolen">
+        <label for="r-stolen">It was stolen</label>
+      </div>
+    </fieldset>
+
+    <p class="report-step"><span aria-hidden="true">1</span>What is missing</p>
+    <fieldset class="report-items">
+      <legend class="sr-only">What is missing? *</legend>
+      <div class="report-picks">
+        <label class="pick"><input type="radio" name="what" value="Phone" required><span>Phone</span></label>
+        <label class="pick"><input type="radio" name="what" value="Wallet or purse"><span>Wallet or purse</span></label>
+        <label class="pick"><input type="radio" name="what" value="Bag"><span>Bag</span></label>
+        <label class="pick"><input type="radio" name="what" value="ID or bank cards"><span>ID or bank cards</span></label>
+        <label class="pick"><input type="radio" name="what" value="Keys"><span>Keys</span></label>
+        <label class="pick"><input type="radio" name="what" value="Clothing"><span>Clothing</span></label>
+        <label class="pick"><input type="radio" name="what" value="Something else"><span>Something else</span></label>
+      </div>
+    </fieldset>
+    <div class="field report-desc">
+      <label for="r-desc">Describe it *</label>
+      <textarea id="r-desc" name="desc" rows="2" required placeholder="Colour, brand, size, what was inside, any marks, stickers or a cover"></textarea>
+    </div>
+
+    <p class="report-step"><span aria-hidden="true">2</span>Your trip</p>
+    <div class="field-grid">
+      <div class="field">
+        <label for="r-date">Date of the trip *</label>
+        <input id="r-date" name="date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="r-time">About what time? *</label>
+        <input id="r-time" name="time" type="time" required>
+      </div>
+      <div class="field field--wide-sm">
+        <label for="r-from">Where you got on *</label>
+        <input id="r-from" name="from" type="text" required placeholder="Stop or area">
+      </div>
+      <div class="field field--wide-sm">
+        <label for="r-to">Where you got off *</label>
+        <input id="r-to" name="to" type="text" required placeholder="Stop or area">
+      </div>
+      <div class="field">
+        <label for="r-fleet">Fleet number <span class="optional">(if you saw it)</span></label>
+        <input id="r-fleet" name="fleet" type="text" placeholder="On the front of the bus">
+      </div>
+      <div class="field">
+        <label for="r-seat">Where you sat</label>
+        <select id="r-seat" name="seat">
+          <option value="">Choose</option>
+          <option>Front</option>
+          <option>Middle</option>
+          <option>Back</option>
+          <option>Standing</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+      <div class="field field--full" data-stolen hidden>
+        <label for="r-case">Police case number <span class="optional">(if you have one)</span></label>
+        <input id="r-case" name="caseno" type="text" placeholder="For example CAS 123/12/2026">
+      </div>
+      <div class="field field--full">
+        <label for="r-more">Anything else that may help <span class="optional">(optional)</span></label>
+        <textarea id="r-more" name="more" rows="2" data-lost-hint="Where you last had it, or when you noticed it was gone" data-stolen-hint="When you noticed it was gone, and anyone you saw near it" placeholder="Where you last had it, or when you noticed it was gone"></textarea>
+      </div>
+    </div>
+
+    <p class="report-step"><span aria-hidden="true">3</span>How we reach you</p>
+    <div class="field-grid">
+      <div class="field">
+        <label for="r-name">Your name *</label>
+        <input id="r-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="r-phone">Cell number *</label>
+        <input id="r-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="082 123 4567">
+        <span class="field-hint" data-phone-hint hidden>A number that still works, not the missing phone.</span>
+      </div>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" name="consent" required>
+      <span>I agree that Langalibalele Commuter Services may use these details to look for my property and contact me.</span>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn-navy btn-lg" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Send report on WhatsApp</button>
+    </div>
+    <p class="report-alt">No WhatsApp? <button type="button" class="link-btn" data-report-email>Email it instead</button></p>
+    <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+  </form>
+</dialog>
+
+<script src="assets/js/main.js?v=2026-12-30e" defer></script>
 </body>
 </html>

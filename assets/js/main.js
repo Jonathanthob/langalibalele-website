@@ -3,14 +3,16 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-     Contact settings. Confirm these with LCS before launch
-     (audit questions 3 and 10). Also update the matching numbers and
-     addresses in index.html.
+     Contact settings, confirmed by LCS. If they change, also update the
+     matching numbers and addresses in index.html.
+     Quote requests go to both the email and the WhatsApp line; lost and
+     stolen property reports go to the WhatsApp line.
      ------------------------------------------------------------------ */
   var LCS = {
     email: 'info@langalibalele.co.za',
-    phone: '063 495 0211',
-    phoneIntl: '+27634950211'
+    phone: '079 697 5709',
+    phoneIntl: '+27796975709',
+    whatsapp: '27796975709'   // the same number for WhatsApp links: country code, no plus or spaces
   };
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
@@ -18,6 +20,17 @@
 
   function mailUrl(subject, body) {
     return 'mailto:' + LCS.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  // WhatsApp opens in a new tab so this page, and its next step, stays open behind it.
+  // If the browser blocks the new tab, WhatsApp opens in this one instead.
+  function openWhatsApp(text) {
+    var url = 'https://wa.me/' + LCS.whatsapp + '?text=' + encodeURIComponent(text);
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (err) { /* already cut off */ } }
+    else window.location.href = url;
+  }
+  function listOf(names) {   // ['a', 'b', 'c'] -> 'a, b and c'
+    return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0] || '';
   }
   function prettyDate(value) {
     if (!value) return '';
@@ -704,9 +717,8 @@
   /* ---------- Pre-filled commuter emails ---------- */
   var mailTemplates = {
     enquiry: ['Website enquiry', 'Hello LCS,\n\n\n\nName:\nMobile number:'],
-    feedback: ['Trip feedback', 'Hello LCS, I would like to give feedback on a trip.\n\nDate of trip:\nRoute:\nFleet number (on the front of the bus):\nMy feedback:\n\nName:\nMobile number:'],
-    lost: ['Lost property', 'Hello LCS, I lost an item on one of your buses.\n\nDate of trip:\nRoute:\nFleet number (if known):\nItem description:\n\nName:\nMobile number:']
-  };
+    feedback: ['Trip feedback', 'Hello LCS, I would like to give feedback on a trip.\n\nDate of trip:\nRoute:\nFleet number (on the front of the bus):\nMy feedback:\n\nName:\nMobile number:']
+  };   // lost and stolen property has its own report form: see "Lost or stolen property" below
   $$('[data-mail]').forEach(function (a) {
     var t = mailTemplates[a.getAttribute('data-mail')];
     if (t) a.href = mailUrl(t[0], t[1]);
@@ -898,6 +910,13 @@
     var qStatus = $('[data-qq-status]', quick);
     var qPassengers = $('#qq-passengers');
     var started = false;
+    // The request goes out on WhatsApp and by email: the visitor sends it one way, then the other
+    // button is pointed out so it lands in both places. Enter in a field sends it on WhatsApp.
+    var qVia = $$('[data-via]', quick), via = 'whatsapp', sent = {};
+    quick.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-via]');
+      if (b) via = b.getAttribute('data-via');
+    });
 
     // parts: strings and {href, text} links
     function qSetStatus(type, parts) {
@@ -1020,13 +1039,29 @@
         ['Email', v.email]
       ]) + (v.notes ? '\n\nNotes: ' + v.notes : '') + '\n\n(Sent from the website quote form)';
 
-      window.location.href = mailUrl(subject, body);
-      qSetStatus('success', [
-        'Your email app should now open with your quote request filled in. Press send and we will get back to you. Didn\u2019t open? Call ',
-        { href: 'tel:' + LCS.phoneIntl, text: LCS.phone }, ' or email ',
-        { href: 'mailto:' + LCS.email, text: LCS.email }, '.'
-      ]);
-      track('quote_submit', { form: 'quote', channel: 'email', trip_type: v.type || 'not set' });
+      var chan = (e.submitter && e.submitter.getAttribute('data-via')) || via;
+      if (chan === 'email') {
+        window.location.href = mailUrl(subject, body);
+      } else {
+        chan = 'whatsapp';
+        openWhatsApp('*Bus hire quote request*\n' + body);
+      }
+      sent[chan] = true;
+      var both = sent.whatsapp && sent.email;
+      qVia.forEach(function (b) {   // tick what was sent, point to what is left
+        var c = b.getAttribute('data-via');
+        b.classList.toggle('is-sent', !!sent[c]);
+        b.classList.toggle('is-next', !sent[c]);
+      });
+      qSetStatus('success', both
+        ? ['Your request is now open in WhatsApp and in your email. Press send in each and we will get back to you. Didn\u2019t open? Call ',
+           { href: 'tel:' + LCS.phoneIntl, text: LCS.phone }, '.']
+        : chan === 'whatsapp'
+          ? ['WhatsApp should now open with your quote request. Press send there, then tap \u201cSend by email\u201d so our office has a copy too. Didn\u2019t open? Call ',
+             { href: 'tel:' + LCS.phoneIntl, text: LCS.phone }, '.']
+          : ['Your email app should now open with your quote request. Press send there, then tap \u201cSend on WhatsApp\u201d so it reaches our phone too. Didn\u2019t open? Call ',
+             { href: 'tel:' + LCS.phoneIntl, text: LCS.phone }, '.']);
+      track('quote_submit', { form: 'quote', channel: chan, both: !!both, trip_type: v.type || 'not set' });
     });
 
     // Every "Get a quote" button glides to the form and draws the eye to it
@@ -1177,6 +1212,117 @@
     setInterval(update, 30000);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') update(); });
     window.lcsHours = { update: update, isAfterHours: function () { return after; } };   // for checking in the console
+  })();
+
+  /* ---------- Lost or stolen property ----------
+     The "Lost or stolen property" row in Ride with us opens a short report. It asks for what the
+     depot needs to find an item (what it is, the trip, where the person sat) and sends it to the
+     WhatsApp line so it is seen quickly. "Email it instead" sends the same report to the office
+     inbox. A theft also asks for a police case number, and a lost phone asks for another number. */
+  (function () {
+    var dlg = $('#report-dialog'), form = dlg && $('[data-report-form]', dlg);
+    if (!form || typeof dlg.showModal !== 'function') return;
+    var f = form.elements, more = f.more;
+    var stolenOnly = $$('[data-stolen]', form), phoneHint = $('[data-phone-hint]', form);
+
+    function localToday() {
+      var d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    function isStolen() { return f.kind.value === 'Stolen'; }
+    function sync() {
+      var stolen = isStolen();
+      stolenOnly.forEach(function (el) { el.hidden = !stolen; });
+      more.placeholder = more.getAttribute(stolen ? 'data-stolen-hint' : 'data-lost-hint');
+      phoneHint.hidden = f.what.value !== 'Phone';
+    }
+
+    $$('[data-report]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var t = localToday();
+        f.date.max = t;
+        if (!f.date.value) f.date.value = t;
+        sync();
+        setStatus(form, '', '');
+        dlg.showModal();
+        track('property_report_open', {});
+      });
+    });
+
+    form.addEventListener('change', function () {
+      sync();
+      if (form.classList.contains('was-validated') && form.checkValidity()) setStatus(form, '', '');
+    });
+
+    // Returns true when the report is complete; otherwise says what is missing
+    function check(channel) {
+      var phone = f.phone.value.trim();
+      f.phone.setCustomValidity(phone && !validPhone(phone) ? 'Please check your cell number' : '');
+      form.classList.add('was-validated');
+      var need = [
+        [!f.what.value, 'what is missing'],
+        [!f.desc.value.trim(), 'a short description'],
+        [!f.date.value, 'the date of the trip'],
+        [!f.time.value, 'about what time it was'],
+        [!f.from.value.trim(), 'where you got on'],
+        [!f.to.value.trim(), 'where you got off'],
+        [!f.name.value.trim(), 'your name'],
+        [!phone, 'a cell number']
+      ].filter(function (n) { return n[0]; }).map(function (n) { return n[1]; });
+      var msg = need.length ? 'Please add ' + listOf(need) + '.'
+        : f.date.validity.rangeOverflow ? 'The date of the trip cannot be after today.'
+        : !validPhone(phone) ? 'Please check the cell number, for example 082 123 4567.'
+        : !f.consent.checked ? 'Please tick the box so we may use your details to look for it and contact you.' : '';
+      if (!msg) return true;
+      setStatus(form, msg, 'error');
+      var first = $(':invalid:not(fieldset)', form);
+      if (first) first.focus();
+      track('property_report_error', { channel: channel, reason: msg });
+      return false;
+    }
+
+    function details() {
+      var stolen = isStolen();
+      return lines([
+        ['Item', f.what.value],
+        ['Description', f.desc.value.trim()],
+        ['Date of trip', prettyDate(f.date.value)],
+        ['Time', f.time.value && 'about ' + f.time.value],
+        ['Got on at', f.from.value.trim()],
+        ['Got off at', f.to.value.trim()],
+        ['Fleet number', f.fleet.value.trim()],
+        ['Where I sat', f.seat.value],
+        ['Police case number', stolen && f.caseno.value.trim()],
+        ['More details', f.more.value.trim()]
+      ]) + '\n\n' + lines([
+        ['Name', f.name.value.trim()],
+        ['Cell number', f.phone.value.trim()]
+      ]);
+    }
+    function sentNote(start) {
+      return start + (isStolen() ? ' If you have not yet, please also report the theft at your nearest police station.' : '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!check('whatsapp')) return;
+      var title = isStolen() ? 'Stolen property report' : 'Lost property report';
+      openWhatsApp('*' + title + '*\n\n' + details() + '\n\n(Sent from the website)');
+      setStatus(form, sentNote('WhatsApp should now open with your report. Press send there and we will start looking.'), 'success');
+      track('property_report', { channel: 'whatsapp', kind: f.kind.value, item: f.what.value });
+    });
+
+    $('[data-report-email]', form).addEventListener('click', function () {
+      if (!check('email')) return;
+      var stolen = isStolen();
+      var reportSubject = (stolen ? 'Stolen' : 'Lost') + ' property report: ' + f.what.value + ', ' + prettyDate(f.date.value);
+      var reportBody = 'Hello Langalibalele Commuter Services,\n\n' +
+        (stolen ? 'Something was stolen from me' : 'I lost something') + ' on one of your buses.\n\n' + details() + '\n\n(Sent from the website)';
+      window.location.href = mailUrl(reportSubject, reportBody);
+      setStatus(form, sentNote('Your email app should now open with your report. Press send there and we will start looking.'), 'success');
+      track('property_report', { channel: 'email', kind: f.kind.value, item: f.what.value });
+    });
   })();
 
   /* ---------- Compliance pack request ---------- */
