@@ -368,11 +368,12 @@ html.menu-open { overflow: hidden; }
   animation: menuItem .6s var(--ease) forwards; animation-delay: calc(.1s + var(--i) * .055s);
 }
 @keyframes menuItem { to { opacity: 1; transform: none; } }
-.menu-nav a { display: flex; align-items: center; gap: 22px; padding: clamp(6px, 1.5vh, 16px) 0; }
+/* Row size follows the screen height, so all seven links fit on a short laptop screen */
+.menu-nav a { display: flex; align-items: center; gap: 22px; padding: clamp(6px, 1.25vh, 16px) 0; }
 .menu-num { min-width: 26px; font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--gold); }
 .menu-label {
   font-family: var(--display); font-weight: 800; font-stretch: 108%;
-  font-size: clamp(1.6rem, min(.9rem + 2.5vw, 5.8vh), 3.3rem); line-height: 1.05; letter-spacing: -.03em;
+  font-size: clamp(1.6rem, min(.9rem + 2.5vw, 5vh), 3.3rem); line-height: 1.05; letter-spacing: -.03em;
   transition: color .3s, transform .45s var(--ease);
 }
 .menu-arrow { margin-left: auto; width: 28px; height: 28px; color: var(--gold); opacity: 0; transform: translateX(-12px); transition: opacity .3s, transform .45s var(--ease); }
@@ -2020,7 +2021,7 @@ html.menu-open { overflow: hidden; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; }
 .brand--footer .brand-logo { height: 84px; }
 .footer-brand p { margin-top: 22px; max-width: 36ch; line-height: 1.7; }
-.footer-col h3 { font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.footer-col h3, .footer-col h2 { font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
 .footer-col ul { display: grid; gap: 12px; }
 .footer-col a { transition: color .2s; }
 .footer-col a:hover { color: var(--white); }
@@ -2229,8 +2230,139 @@ html.menu-open { overflow: hidden; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* =========================================================
+   About us: coming soon (about.html)
+   A blurred preview of the About page drifts slowly behind a glass card. The preview stays in
+   navy throughout, so the header and card keep their contrast wherever the drift is.
+   about.html runs no scripts, so everything here is CSS only.
+   ========================================================= */
+.page-soon .site-header { position: absolute; }             /* scrolls away with the page */
+.page-soon .header-actions > .btn { display: inline-flex; }  /* keep "Get a quote" on phones, where there is no menu */
+.site-nav a[aria-current="page"] { opacity: 1; }
+.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+.soon {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: max(660px, calc(100svh - var(--frame-in) * 2));
+  display: grid; place-items: center;
+  background: var(--navy-900); color: var(--white);
+}
+
+/* The blurred preview */
+.soon-preview {
+  position: absolute; top: 0; left: 0; right: 0; z-index: -2;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+  will-change: transform;
+  animation: soonDrift 42s ease-in-out infinite alternate;
+}
+.soon-preview-inner { filter: blur(16px) saturate(1.1); transform: scale(1.05); transform-origin: 50% 0; }
+@keyframes soonDrift { from { transform: translateY(0); } to { transform: translateY(-30%); } }
+
+.sp-hero { position: relative; isolation: isolate; min-height: 600px; display: flex; align-items: center; background: var(--navy-900); }
+.sp-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 72%; }
+.sp-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(7, 15, 32, .94) 0%, rgba(7, 15, 32, .7) 40%, rgba(7, 15, 32, .15) 100%);
+}
+.sp-hero-copy { padding-top: calc(var(--header-h) + 40px); padding-bottom: 90px; }
+.sp-title {
+  margin-top: 22px; max-width: 13ch;
+  font-family: var(--display); font-weight: 800; font-stretch: 110%;
+  font-size: clamp(2.4rem, 1.3rem + 3.4vw, 4.3rem); line-height: 1.02; letter-spacing: -.035em;
+}
+.sp-lede { margin-top: 22px; max-width: 50ch; font-size: 1.15rem; color: rgba(255, 255, 255, .82); }
+
+.sp-story { background: var(--navy-800); padding-block: 100px; }
+.sp-story-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+.sp-h { margin-top: 16px; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); line-height: 1.08; letter-spacing: -.03em; }
+.sp-p { margin-top: 18px; max-width: 52ch; color: rgba(255, 255, 255, .72); }
+.sp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sp-stats li { display: grid; gap: 6px; padding: 28px; border-radius: var(--radius); background: rgba(255, 255, 255, .07); border: 1px solid var(--line-dark); }
+.sp-stats b { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--gold); }
+.sp-stats span { font-size: .95rem; color: rgba(255, 255, 255, .7); }
+
+.sp-values { background: var(--navy-900); padding-block: 90px; }
+.sp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.sp-cards li { display: grid; gap: 10px; align-content: start; padding: 30px 28px; border-radius: var(--radius); background: rgba(255, 255, 255, .06); border: 1px solid var(--line-dark); }
+.sp-cards .icon { width: 32px; height: 32px; color: var(--gold); }
+.sp-cards b { font-size: 1.15rem; }
+.sp-cards span { color: rgba(255, 255, 255, .68); font-size: .95rem; }
+
+.sp-team { background: var(--navy-950); padding-block: 90px 160px; }
+.sp-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.sp-people li { display: grid; gap: 6px; padding: 30px 28px; border-radius: var(--radius); background: rgba(255, 255, 255, .05); border: 1px solid var(--line-dark); }
+.sp-people span:last-child { color: rgba(255, 255, 255, .6); }
+.sp-avatar { display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--navy-700), var(--navy-800)); color: var(--gold); }
+.sp-avatar .icon { width: 40px; height: 40px; }
+
+/* Darkens the preview so the card stands out */
+.soon-veil {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 50% 50%, rgba(7, 15, 32, .5) 0%, rgba(7, 15, 32, .2) 70%, rgba(7, 15, 32, .45) 100%),
+    linear-gradient(180deg, rgba(7, 15, 32, .55) 0%, rgba(7, 15, 32, 0) 28%, rgba(7, 15, 32, 0) 72%, rgba(7, 15, 32, .65) 100%);
+}
+
+/* The message */
+.soon-stage { width: 100%; display: grid; place-items: center; padding: calc(var(--header-h) + 28px) var(--gutter) 80px; }
+.soon-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(640px, 100%); padding: clamp(30px, 4.6vw, 56px);
+  border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(160deg, rgba(19, 37, 74, .6) 0%, rgba(7, 15, 32, .74) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(201, 168, 76, .4);
+  box-shadow: 0 44px 90px -34px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: soonIn 1s var(--ease) .15s both;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .soon-card { background: var(--navy-800); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* The logo's moon and rays, faint in the card's corner */
+.soon-emblem {
+  position: absolute; z-index: -1; right: -64px; top: -46px; width: 300px; height: 348px;
+  color: var(--gold); opacity: .13; pointer-events: none;
+  animation: soonFloat 10s ease-in-out infinite alternate;
+}
+.soon-title {
+  margin-top: 22px; max-width: 14ch;
+  font-family: var(--display); font-weight: 800; font-stretch: 110%;
+  font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.5rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance;
+}
+.soon-lede { margin-top: 18px; max-width: 46ch; font-size: clamp(1.02rem, .98rem + .25vw, 1.15rem); line-height: 1.7; color: rgba(255, 255, 255, .8); }
+.soon-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+@keyframes soonIn { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes soonFloat { from { transform: translateY(0) rotate(0); } to { transform: translateY(14px) rotate(-4deg); } }
+
+@media (max-width: 980px) {
+  .sp-story-grid { grid-template-columns: 1fr; gap: 36px; }
+  .sp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .soon-preview { animation: none; }                          /* saves battery on phones; the blur stays */
+  .soon-stage { padding: calc(var(--header-h) + 16px) 14px 40px; }
+  .soon-card { padding: 30px 22px 26px; }
+  .soon-emblem { right: -70px; top: -30px; width: 220px; height: 255px; }
+  .soon-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .sp-people { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 400px) {
+  .page-soon .brand-logo { height: 46px; }
+  .page-soon .header-actions > .btn { padding: 9px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soon-preview, .soon-emblem { animation: none !important; }
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
+/* "About us" joins the header nav only where it fits beside "Book a call with us", the longest
+   header label (from 1280px). Narrower screens reach it from the menu and the footer. */
+@media (max-width: 1279px) {
+  .site-nav .nav-about { display: none; }
+}
+
 @media (max-width: 1180px) {
   .site-nav ul { gap: 22px; }
   .header-phone-text { display: none; }

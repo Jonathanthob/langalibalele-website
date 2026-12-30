@@ -6,6 +6,7 @@ It's a static site (plain HTML, CSS and JavaScript) with no build step.
 
 ```
 index.html            the page
+about.html            About us: a blurred "coming soon" page for now
 assets/css/styles.css styles
 assets/js/main.js     interactions: quote form, menu, scroll effects
 assets/img/           LCS photos and logo (WebP for the page; PNG/JPG originals kept as sources)
@@ -28,7 +29,7 @@ Then open http://localhost:8000/.
 
 ## Editing
 
-When you change the CSS or JS, update the `?v=` tag on the two links in `index.html` so browsers load the new files.
+When you change the CSS or JS, update the `?v=` tag on the two links in `index.html` (and the stylesheet link in `about.html`) so browsers load the new files.
 
 ## Speed
 
@@ -64,6 +65,12 @@ The quote form has two send buttons: "Send on WhatsApp" opens WhatsApp to 079 69
 The "Lost or stolen property" row opens a report form (`#report-dialog` in `index.html`; "Lost or stolen property" in `main.js`). It starts with a call band for anything that just happened, then asks for what is missing (a type and a description), the trip (date, time, where the person got on and off, fleet number, where they sat) and a name and cell number. Choosing "It was stolen" adds a police case number field; choosing a phone reminds them to give a number that still works. The report goes to WhatsApp on 079 697 5709 so it is seen quickly, and "Email it instead" sends the same report to info@.
 
 After hours, from 18:00 to 08:00 South African time, the "Talk to us" button in the header becomes "Book a call with us" and the phone call button on phones becomes "Book a call". Instead of dialling, they open a form where the visitor picks a half-hour slot from 08:00 to 17:30 on the next day (or the same day, after midnight) and leaves a name and cell number. Like the quote form, it has two buttons, "Book on WhatsApp" (079 697 5709) and "Book by email" (info@): after one is used it gets a tick and the other pulses gold, so the booking reaches LCS both ways. At 08:00 both buttons go back to calling. The clock is the office's, whatever the visitor's own time zone is. Only the clock decides; there is no address switch to force the evening version. The opening and closing hours are `OPEN` and `CLOSE` in the "After hours" part of `main.js`; the form is `#book-dialog` in `index.html`. Bookings are requests, not reserved slots: two people can pick the same time, so LCS confirms by calling. A booking service (such as Google Calendar appointment schedules, Calendly or Cal.com) would be needed to hide taken slots.
+
+## About us (coming soon)
+
+`about.html` is a placeholder until LCS supplies its story. It shows a blurred preview of an About page that drifts slowly behind a glass card saying "Our story is on its way", with "Get a quote" and "Back to home" buttons. The preview is hidden from screen readers and the keyboard, and the page runs no JavaScript at all. It is linked from the home page footer, the menu (07) and, on screens 1280 pixels wide or more, the header nav (narrower screens don't have room beside "Book a call with us"). It carries a `noindex` tag so search engines skip it until the real page replaces it. Its styles are under "About us: coming soon" in `styles.css`.
+
+The blurred text is still readable in the page source, so it only repeats what the home page already says. Add new facts (history, fleet size, the CEO, the meaning of the name) only once LCS has confirmed them, and when the real page is ready, remove the blur, the card and the `noindex` tag.
 
 ## Before launch
 

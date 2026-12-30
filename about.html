@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: this page runs no scripts at all, and only this site's own files may load. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>About us | Langalibalele Commuter Services</title>
+  <meta name="description" content="The story of Langalibalele Commuter Services (Pty) Ltd, bus hire and commuter transport from Soshanguve, Pretoria. Coming soon.">
+  <!-- Coming-soon page: keep it out of search results until the real About page replaces it,
+       even after the noindex tag is removed from index.html at launch. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0C1830">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Same ?v= as index.html: change both whenever styles.css changes -->
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30l">
+</head>
+<body class="page-soon">
+
+<!-- Icon sprite (only what this page uses) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Moon-and-rays emblem from the LCS logo, without the lettering (traced from assets/img/logo.png) -->
+    <symbol id="emblem" viewBox="0 0 247 286">
+      <path fill="currentColor" d="M181.84 125.12A57.39 57.39 0 1 0 190.29 201.96A46.52 46.52 0 1 1 181.84 125.12ZM73.2 113.5L76.5 113.18L76.95 116.5L74.5 116.73ZM36.02 114.5L88.18 130.5L80.5 142.93ZM4.06 159.5L78.5 158.91L77.79 174.5ZM77.3 180.5L82.5 196.04L24.19 200.5ZM86.15 200.5L87.5 200.26L103.03 217.5L7.45 281.5Z"/>
+      <g fill="currentColor" opacity=".55"><path d="M242.27 4.5L173.95 107.5L153.5 103.15L153.41 101.5ZM138.97 29.5L140.75 32.5L142.84 102.5L123.5 106.28ZM87.44 78.5L114.5 109.72L104.5 115.69L102.17 115.5Z"/><circle cx="69.19" cy="6.34" r="3.27"/><circle cx="87.54" cy="8.42" r="3.73"/><circle cx="50.98" cy="8.18" r="1.47"/><circle cx="107.08" cy="13.25" r="4.04"/><circle cx="79.3" cy="20.72" r="4.12"/><circle cx="60.98" cy="20.66" r="3.34"/><circle cx="123.34" cy="20.86" r="3.4"/><circle cx="99.29" cy="25.74" r="4.43"/><circle cx="44.78" cy="23.79" r="1.58"/><circle cx="116.89" cy="32.8" r="4.34"/><circle cx="72.46" cy="35.89" r="4.16"/><circle cx="54.32" cy="36.71" r="3.47"/><circle cx="91.99" cy="38.55" r="4.41"/><circle cx="36.8" cy="39.37" r="1.14"/><circle cx="131.07" cy="41" r="3.08"/><circle cx="110.43" cy="44.68" r="4.49"/><circle cx="65.44" cy="49.81" r="4.06"/><circle cx="84.83" cy="50.9" r="4.38"/><circle cx="48.97" cy="51.7" r="2.96"/><circle cx="124.64" cy="53.83" r="2.88"/><circle cx="103.12" cy="56.83" r="4.37"/><circle cx="33.38" cy="56.53" r="2"/><circle cx="60.47" cy="64.07" r="3.47"/><circle cx="78.54" cy="64.56" r="4.27"/><circle cx="117.31" cy="63.97" r="3.04"/><circle cx="44.53" cy="67.14" r="2.9"/><circle cx="96.15" cy="69.08" r="3.94"/><circle cx="29.47" cy="71.84" r="1.32"/><circle cx="110.97" cy="74.27" r="2.86"/><circle cx="54.97" cy="78.6" r="3.33"/><circle cx="72.75" cy="78.25" r="3.2"/><circle cx="41.67" cy="82.61" r="2.8"/><circle cx="105.72" cy="84.71" r="2.42"/><circle cx="27.81" cy="89.3" r="2.32"/><circle cx="66.64" cy="90.95" r="2.81"/><circle cx="82.6" cy="91.87" r="2.21"/><circle cx="51.88" cy="92.97" r="2.59"/><circle cx="38.64" cy="98.12" r="2.37"/><circle cx="62.16" cy="102.84" r="2.1"/><circle cx="51.53" cy="105.18" r="2.5"/><circle cx="28.66" cy="107.29" r="2.21"/><circle cx="17.86" cy="116.9" r="2.08"/><circle cx="29.83" cy="123.07" r="1.06"/><circle cx="20.85" cy="132.35" r="1.71"/><circle cx="14.72" cy="144.01" r="1.33"/></g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ Header (links lead back to the home page) ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="Langalibalele Commuter Services, home">
+      <img class="brand-logo" src="assets/img/logo-light.webp" width="640" height="292" alt="">
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="./#hire">Private hire</a></li>
+        <li><a href="./#standards">Our standards</a></li>
+        <li><a href="./#partners">Partners</a></li>
+        <li><a href="./#careers">Careers</a></li>
+        <li><a href="./#commuters">Commuters</a></li>
+        <li class="nav-about"><a href="about.html" aria-current="page">About us</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm" href="./#quote">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="site-frame">
+<main id="main">
+
+  <section class="soon" aria-labelledby="soon-title">
+
+    <!-- A preview of the About page, blurred until it is ready. Hidden from screen readers and the keyboard.
+         It repeats only what the home page already says: add new facts here only once LCS has confirmed them. -->
+    <div class="soon-preview" aria-hidden="true" inert>
+      <div class="soon-preview-inner">
+        <div class="sp-hero">
+          <img class="sp-hero-img" src="assets/img/hero-depot-wide-1280.webp" width="1280" height="720" alt="" decoding="async">
+          <div class="container sp-hero-copy">
+            <p class="eyebrow eyebrow-light">About us</p>
+            <p class="sp-title">Commuter discipline, from Soshanguve.</p>
+            <p class="sp-lede">We run daily commuter routes from our Soshanguve depot as a PUTCO sub-contractor, and hire the same buses and professional drivers to groups across Pretoria.</p>
+          </div>
+        </div>
+
+        <div class="sp-story">
+          <div class="container sp-story-grid">
+            <div>
+              <p class="eyebrow eyebrow-light">Who we are</p>
+              <p class="sp-h">Langalibalele Commuter Services</p>
+              <p class="sp-p">Langalibalele Commuter Services (Pty) Ltd is based in Pretoria, with operations at our Soshanguve depot. Our crews run fixed commuter timetables every day, and the same routines are behind every private hire.</p>
+            </div>
+            <ul class="sp-stats">
+              <li><b>PUTCO</b><span>Sub-contractor</span></li>
+              <li><b>PrDP</b><span>Licensed drivers</span></li>
+              <li><b>Daily</b><span>Commuter routes</span></li>
+              <li><b>Tshwane</b><span>Soshanguve depot</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sp-values">
+          <div class="container">
+            <p class="eyebrow eyebrow-light">What we stand for</p>
+            <ul class="sp-cards">
+              <li><svg class="icon"><use href="#i-badge"/></svg><b>Licensed drivers</b><span>Every driver holds a valid Professional Driving Permit.</span></li>
+              <li><svg class="icon"><use href="#i-clock"/></svg><b>On-time habits</b><span>Leaving on time is routine for our crews.</span></li>
+              <li><svg class="icon"><use href="#i-clipboard"/></svg><b>Defects tracked</b><span>Every fault is logged, tracked and fixed.</span></li>
+              <li><svg class="icon"><use href="#i-shield"/></svg><b>Crew on record</b><span>We always know who is on duty, and when.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sp-team">
+          <div class="container">
+            <p class="eyebrow eyebrow-light">Our people</p>
+            <ul class="sp-people">
+              <li><span class="sp-avatar"><svg class="icon"><use href="#i-user"/></svg></span><b>Leadership</b><span>Management</span></li>
+              <li><span class="sp-avatar"><svg class="icon"><use href="#i-user"/></svg></span><b>Operations</b><span>Soshanguve depot</span></li>
+              <li><span class="sp-avatar"><svg class="icon"><use href="#i-user"/></svg></span><b>Workshop</b><span>Mechanics</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="soon-veil" aria-hidden="true"></div>
+
+    <!-- The message over the blur -->
+    <div class="soon-stage">
+      <div class="soon-card">
+        <svg class="soon-emblem" aria-hidden="true"><use href="#emblem"/></svg>
+        <p class="eyebrow eyebrow-light">Coming soon</p>
+        <h1 id="soon-title" class="soon-title">Our story is on its way.</h1>
+        <p class="soon-lede">We're putting together the story of Langalibalele Commuter Services: how we started, the people behind the wheel and the Soshanguve depot that keeps our buses running.</p>
+        <div class="soon-actions">
+          <a class="btn btn-gold btn-lg" href="./#quote">Get a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="./">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="./" aria-label="Langalibalele Commuter Services, home">
+        <img class="brand-logo" src="assets/img/logo-light.webp" width="640" height="292" alt="" loading="lazy">
+      </a>
+      <p>Langalibalele Commuter Services (Pty) Ltd. Bus hire and commuter transport from Soshanguve, Pretoria. A PUTCO sub-contractor.</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="./#hire">Private hire</a></li>
+        <li><a href="./#quote">Request a quote</a></li>
+        <li><a href="./#standards">Our standards</a></li>
+        <li><a href="./#partners">Partners &amp; tenders</a></li>
+        <li><a href="./#careers">Careers</a></li>
+        <li><a href="./#commuters">Commuter help</a></li>
+        <li><a href="about.html" aria-current="page">About us</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul class="footer-contact">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+27796975709">079 697 5709</a></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:info@langalibalele.co.za">info@langalibalele.co.za</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>Find us</h2>
+      <address>
+        <strong>Head office</strong><br>
+        27 Jan Booysen Street<br>
+        Annlin, Pretoria, 0066<br>
+        <a class="text-link text-link--light" href="https://www.google.com/maps/search/?api=1&amp;query=27+Jan+Booysen+Street%2C+Annlin%2C+Pretoria" target="_blank" rel="noopener">Get directions <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </address>
+      <address>
+        <strong>Operations</strong><br>
+        Soshanguve depot, Pretoria
+      </address>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Langalibalele Commuter Services (Pty) Ltd. All rights reserved.</p>
+  </div>
+</footer>
+</div><!-- /.site-frame -->
+
+</body>
+</html>
