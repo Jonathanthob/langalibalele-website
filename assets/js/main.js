@@ -1109,15 +1109,13 @@
      button then stop dialling and open a booking form: the visitor picks a half-hour slot from 08:00
      on the next morning (or this morning, after midnight) and sends the booking on WhatsApp and by
      email, like the quote form (after one, the other button is pointed out). At
-     08:00 both buttons go back to calling. Add ?preview=after-hours to the address to see the
-     evening version during the day. */
+     08:00 both buttons go back to calling. Only the clock decides: there is no switch to force it. */
   (function () {
     var dlg = $('#book-dialog'), form = dlg && $('[data-book-form]', dlg), talk = $('.header-phone');
     if (!form || !talk || typeof dlg.showModal !== 'function') return;
     var OPEN = 8, CLOSE = 18, SAST = 2 * 3600 * 1000;
     var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    var preview = /[?&]preview=after-hours(&|$)/.test(location.search);
     var callBtn = $('.call-float');
     var parts = [
       { el: talk, use: $('.header-phone-icon use', talk), texts: $$('.header-phone-text > span', talk) },
@@ -1149,7 +1147,7 @@
     }
     function update() {
       var now = officeNow(), h = now.getUTCHours();
-      var isAfter = preview || h >= CLOSE || h < OPEN;
+      var isAfter = h >= CLOSE || h < OPEN;
       var day = callDay(now);
       document.documentElement.classList.toggle('after-hours', isAfter);
       parts.forEach(function (p) {
